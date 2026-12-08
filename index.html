@@ -1,205 +1,2162 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Laser Diode VR Lab</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Labs | Characterization of Laser Diode Light-Current (L-I) and Spectral Profiles</title>
+  <style>
+    /* =====================================================================
+       VIRTUAL LABS CLEAN ACADEMIC THEME (ZERO EXTERNAL DEPENDENCIES)
+       ===================================================================== */
+    :root {
+      --vl-orange: #ff6600;
+      --vl-blue: #2288c9;
+      --vl-blue-dark: #1b6ea3;
+      --vl-blue-crumb: #2376b2;
+      --vl-navy: #265a88;
+      --vl-text: #2c3e50;
+      --vl-muted: #5a6a7a;
+      --vl-border: #e2e8f0;
+      --vl-bg-soft: #f8fafc;
+      --vl-white: #ffffff;
+      --vl-green: #15803d;
+      --vl-red: #b91c1c;
+      --font-sans: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
 
-  <link rel="stylesheet" href="css/main.css?v=12">
+    * {
+      box-sizing: border-box;
+    }
 
-  <!-- A-Frame VR Framework & Locomotion -->
-  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.2.0/dist/aframe-extras.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--vl-text);
+      background-color: var(--vl-white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
 
-  <script src="js/main.js?v=12" defer></script>
+    a {
+      color: var(--vl-blue-crumb);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ---------------- 1. TOP HEADER BAR ---------------- */
+    .vl-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--vl-white);
+      border-bottom: 1px solid var(--vl-border);
+      height: 72px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .vl-header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .vl-menu-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      border: 1px solid var(--vl-border);
+      background: var(--vl-white);
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .vl-menu-btn:hover {
+      background: var(--vl-bg-soft);
+    }
+
+    .vl-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .vl-brand-text {
+      line-height: 1.15;
+    }
+
+    .vl-brand-title {
+      font-size: 22px;
+      letter-spacing: -0.3px;
+    }
+
+    .vl-brand-title .v-part {
+      font-weight: 700;
+      color: #1a7fa6;
+    }
+
+    .vl-brand-title .l-part {
+      font-weight: 400;
+      color: #65a30d;
+    }
+
+    .vl-brand-sub {
+      font-size: 10px;
+      color: #64748b;
+      letter-spacing: 0.2px;
+    }
+
+    .vl-header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vl-stars {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+
+    .vl-pill-btn {
+      background: var(--vl-blue);
+      color: var(--vl-white);
+      border: none;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .vl-pill-btn:hover {
+      background: var(--vl-blue-dark);
+    }
+
+    /* ---------------- 2. SIGNATURE ORANGE DIVIDER ---------------- */
+    .vl-orange-bar {
+      width: 100%;
+      height: 5px;
+      background-color: var(--vl-orange);
+    }
+
+    /* ---------------- 3. BREADCRUMB BAR ---------------- */
+    .vl-breadcrumb {
+      padding: 12px 24px;
+      font-size: 15px;
+      color: var(--vl-blue-crumb);
+      background: var(--vl-white);
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vl-breadcrumb .sep {
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    /* ---------------- 4. TWO-COLUMN MAIN LAYOUT ---------------- */
+    .vl-layout {
+      display: flex;
+      min-height: calc(100vh - 125px);
+      width: 100%;
+    }
+
+    .vl-sidebar {
+      width: 210px;
+      min-width: 210px;
+      background: var(--vl-white);
+      border-right: 1px solid var(--vl-border);
+      padding: 16px 0;
+      transition: width 0.2s ease, opacity 0.2s ease;
+    }
+
+    .vl-sidebar.collapsed {
+      width: 0;
+      min-width: 0;
+      overflow: hidden;
+      border-right: none;
+      opacity: 0;
+      padding: 0;
+    }
+
+    .vl-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .vl-nav-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 10px 24px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--vl-navy);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .vl-nav-btn:hover {
+      background: var(--vl-bg-soft);
+      color: var(--vl-orange);
+    }
+
+    .vl-nav-btn.active {
+      color: var(--vl-orange);
+      font-weight: 700;
+    }
+
+    .vl-main {
+      flex: 1;
+      min-width: 0;
+      padding: 28px 44px 48px;
+      background: var(--vl-white);
+    }
+
+    .vl-exp-title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--vl-blue);
+      margin: 0 0 28px 0;
+      line-height: 1.35;
+    }
+
+    .tab-panel {
+      display: none;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .vl-subheading {
+      font-size: 19px;
+      font-weight: 600;
+      color: #1e293b;
+      display: inline-block;
+      border-bottom: 2px solid #334155;
+      padding-bottom: 3px;
+      margin: 0 0 16px 0;
+    }
+
+    .vl-prose {
+      font-size: 15px;
+      color: var(--vl-text);
+      margin: 0 0 14px 0;
+      text-align: justify;
+    }
+
+    .vl-list {
+      padding-left: 22px;
+      margin: 0 0 18px 0;
+      font-size: 15px;
+    }
+
+    .vl-list li {
+      margin-bottom: 9px;
+    }
+
+    /* Formula & Diagram Boxes */
+    .vl-formula {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      background: var(--vl-bg-soft);
+      border: 1px solid var(--vl-border);
+      border-left: 3px solid var(--vl-blue);
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin: 12px 0 16px;
+      color: #1e293b;
+      overflow-x: auto;
+    }
+
+    .vl-figure-box {
+      background: var(--vl-bg-soft);
+      border: 1px solid var(--vl-border);
+      border-radius: 8px;
+      padding: 18px;
+      margin: 22px 0;
+      text-align: center;
+    }
+
+    .vl-figure-caption {
+      font-size: 12.5px;
+      color: var(--vl-muted);
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--vl-blue);
+      color: var(--vl-white);
+    }
+    .btn-primary:hover {
+      background: var(--vl-blue-dark);
+    }
+
+    .btn-accent {
+      background: var(--vl-orange);
+      color: var(--vl-white);
+    }
+    .btn-accent:hover {
+      background: #e05a00;
+    }
+
+    .btn-outline {
+      background: var(--vl-white);
+      color: var(--vl-navy);
+      border-color: #cbd5e1;
+    }
+    .btn-outline:hover {
+      background: var(--vl-bg-soft);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12.5px;
+    }
+
+    /* ---------------- 5. REFERENCES SECTION ---------------- */
+    .ref-category {
+      margin-bottom: 24px;
+    }
+
+    .ref-category-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--vl-navy);
+      margin: 0 0 10px 0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--vl-border);
+    }
+
+    .ref-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ref-item {
+      padding: 12px 14px;
+      border: 1px solid var(--vl-border);
+      border-radius: 6px;
+      background: var(--vl-white);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .ref-item:hover {
+      border-color: #cbd5e1;
+      background: var(--vl-bg-soft);
+    }
+
+    .ref-header {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+
+    .ref-link {
+      color: var(--vl-blue-crumb);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ref-link:hover {
+      color: var(--vl-blue-dark);
+      text-decoration: underline;
+    }
+
+    .ref-ext-icon {
+      width: 13px;
+      height: 13px;
+      display: inline-block;
+      vertical-align: middle;
+      opacity: 0.8;
+    }
+
+    .ref-desc {
+      font-size: 13px;
+      color: var(--vl-muted);
+      margin: 0;
+    }
+
+    /* ---------------- 6. SIMULATION SECTION ---------------- */
+    .sim-panel {
+      max-width: 1060px;
+    }
+
+    .sim-controls {
+      background: var(--vl-bg-soft);
+      border: 1px solid var(--vl-border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr auto;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .ctrl-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .ctrl-group .val-readout {
+      font-family: var(--font-mono);
+      color: var(--vl-navy);
+      font-weight: 700;
+    }
+
+    .ctrl-select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: var(--vl-white);
+      font-size: 13.5px;
+      color: #1e293b;
+      font-weight: 500;
+    }
+
+    .ctrl-range {
+      width: 100%;
+      accent-color: var(--vl-blue);
+      cursor: pointer;
+      margin: 4px 0;
+    }
+
+    .sim-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* 2D Optical Bench Card */
+    .sim-bench-card {
+      background: var(--vl-white);
+      border: 1px solid var(--vl-border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .sim-bench-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--vl-navy);
+    }
+
+    .sim-bench-svg-wrap {
+      background: #141c27;
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    /* 4 Clean Numeric Readout Tiles */
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .readout-tile {
+      background: var(--vl-bg-soft);
+      border: 1px solid var(--vl-border);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .readout-label {
+      font-size: 11.5px;
+      color: var(--vl-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .readout-val {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 2px;
+    }
+
+    .readout-sub {
+      font-size: 11.5px;
+      color: var(--vl-muted);
+      margin-top: 2px;
+    }
+
+    /* Two Side-by-Side Graphs */
+    .graphs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .graph-card {
+      background: var(--vl-white);
+      border: 1px solid var(--vl-border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .graph-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--vl-navy);
+      margin: 0 0 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .graph-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--vl-muted);
+      background: var(--vl-bg-soft);
+      border: 1px solid var(--vl-border);
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    .canvas-box {
+      width: 100%;
+      height: 260px;
+      position: relative;
+    }
+
+    .canvas-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Observation Table & Calculated Parameters Bar */
+    .obs-card {
+      background: var(--vl-white);
+      border: 1px solid var(--vl-border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .obs-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .obs-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--vl-navy);
+      margin: 0;
+    }
+
+    .calc-bar {
+      background: var(--vl-bg-soft);
+      border: 1px solid var(--vl-border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .calc-bar strong {
+      font-family: var(--font-mono);
+      color: var(--vl-navy);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 250px;
+      overflow-y: auto;
+      border: 1px solid var(--vl-border);
+      border-radius: 6px;
+    }
+
+    table.vl-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    table.vl-table th {
+      background: var(--vl-bg-soft);
+      color: #334155;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--vl-border);
+      position: sticky;
+      top: 0;
+    }
+
+    table.vl-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    table.vl-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .badge-regime {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .badge-led {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-lasing {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    /* ---------------- 7. QUIZZES & FORMS ---------------- */
+    .quiz-card {
+      border: 1px solid var(--vl-border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      background: var(--vl-white);
+    }
+
+    .quiz-q {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .quiz-opt:hover {
+      background: var(--vl-bg-soft);
+    }
+
+    .quiz-exp {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    .quiz-exp.correct {
+      display: block;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+
+    .quiz-exp.wrong {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-field {
+      margin-bottom: 14px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: #1e293b;
+    }
+
+    .form-input:focus, .form-textarea:focus, .ctrl-select:focus {
+      outline: 2px solid var(--vl-blue);
+      outline-offset: 1px;
+    }
+
+    /* ---------------- 8. MODALS & MOBILE DRAWER ---------------- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--vl-white);
+      border-radius: 8px;
+      max-width: 420px;
+      width: 100%;
+      padding: 20px 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--vl-navy);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: #64748b;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      display: none;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer-bg {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.4);
+    }
+
+    .mobile-drawer-panel {
+      position: relative;
+      width: 240px;
+      max-width: 80vw;
+      height: 100%;
+      background: var(--vl-white);
+      padding: 16px 0;
+      box-shadow: 4px 0 16px rgba(0, 0, 0, 0.15);
+      overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #1e293b;
+      color: var(--vl-white);
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      display: none;
+      z-index: 60;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ---------------- 9. RESPONSIVE BREAKPOINTS ---------------- */
+    @media (max-width: 980px) {
+      .sim-controls {
+        grid-template-columns: 1fr 1fr;
+      }
+      .graphs-grid {
+        grid-template-columns: 1fr;
+      }
+      .readout-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .vl-sidebar {
+        display: none;
+      }
+      .vl-main {
+        padding: 20px 18px 36px;
+      }
+      .vl-stars {
+        display: none;
+      }
+      .vl-exp-title {
+        font-size: 20px;
+      }
+      .sim-controls {
+        grid-template-columns: 1fr;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Desktop Info Overlay -->
-  <div class="guide-box">
-    <div style="font-weight: bold; color: #38bdf8; margin-bottom: 4px; font-size: 14px;">LASER DIODE VR LAB</div>
-    • <strong>Walk:</strong> W, A, S, D / Arrow Keys<br>
-    • <strong>Look:</strong> Drag Mouse / Trackpad<br>
-    • <strong>Adjust Current:</strong> Click Table Buttons, On-Screen Buttons, or <strong>+ / -</strong> Keys (R = Reset)
-    <div class="quick-controls">
-      <button id="ui-btn-dec" class="ctrl-btn btn-red" title="Decrease Current by 5 mA">- 5 mA</button>
-      <button id="ui-btn-fine" class="ctrl-btn btn-blue" title="Increase Current by 1 mA">+ 1 mA</button>
-      <button id="ui-btn-inc" class="ctrl-btn btn-green" title="Increase Current by 5 mA">+ 5 mA</button>
-      <button id="ui-btn-reset" class="ctrl-btn btn-gray" title="Reset Current to 0 mA">RESET</button>
+  <!-- ==================== 1. TOP HEADER BAR ==================== -->
+  <header class="vl-header">
+    <div class="vl-header-left">
+      <button id="menu-toggle-btn" class="vl-menu-btn" type="button" aria-label="Toggle Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <div class="vl-brand" onclick="switchTab('theory')">
+        <!-- Crisp Inline SVG Virtual Labs Logo -->
+        <svg width="42" height="40" viewBox="0 0 64 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="8" width="44" height="32" rx="4" stroke="#1887a8" stroke-width="3" fill="#ffffff" />
+          <path d="M20 40 L16 48 H36 L32 40" fill="#1887a8" />
+          <rect x="12" y="47" width="28" height="3.5" rx="1.5" fill="#1887a8" />
+          <path d="M22 4 H30 V13 L39 29 C40.5 31.8 38.5 35 35.3 35 H16.7 C13.5 35 11.5 31.8 13 29 L22 13 V4 Z" fill="#82c91e" stroke="#4d7c0f" stroke-width="1.5" />
+          <rect x="20" y="2.5" width="12" height="3" rx="1.5" fill="#4d7c0f" />
+          <circle cx="24" cy="24" r="3" fill="#ffffff" />
+          <circle cx="30" cy="28.5" r="2" fill="#ffffff" />
+          <circle cx="21" cy="29.5" r="1.8" fill="#ffffff" />
+        </svg>
+        <div class="vl-brand-text">
+          <div class="vl-brand-title"><span class="v-part">Virtual</span> <span class="l-part">Labs</span></div>
+          <div class="vl-brand-sub">An MoE Govt of India Initiative</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vl-header-right">
+      <div class="vl-stars" title="Rate this Experiment" onclick="openModal('rate-modal')">
+        <svg width="18" height="18" fill="#f5c518" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        <svg width="18" height="18" fill="#f5c518" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        <svg width="18" height="18" fill="#f5c518" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        <svg width="18" height="18" fill="#f5c518" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        <svg width="18" height="18" fill="none" stroke="#f5c518" stroke-width="1.6" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+      </div>
+      <button type="button" class="vl-pill-btn" onclick="openModal('rate-modal')">Rate Me</button>
+      <button type="button" class="vl-pill-btn" onclick="openModal('bug-modal')">Report a Bug</button>
+    </div>
+  </header>
+
+  <!-- ==================== 2. SIGNATURE ORANGE BAR ==================== -->
+  <div class="vl-orange-bar"></div>
+
+  <!-- ==================== 3. BREADCRUMB TRAIL ==================== -->
+  <nav class="vl-breadcrumb" aria-label="Breadcrumb">
+    <a href="#" onclick="event.preventDefault(); showToast('Discipline: Electrical Engineering');">Electrical Engineering</a>
+    <span class="sep">&gt;</span>
+    <a href="#" onclick="event.preventDefault(); showToast('Lab: Optical Communication Virtual Lab');">Optical Communication</a>
+    <span class="sep">&gt;</span>
+    <a href="#" onclick="event.preventDefault(); switchTab('aim');">Experiments</a>
+  </nav>
+
+  <!-- ==================== 4. MAIN TWO-COLUMN LAYOUT ==================== -->
+  <div class="vl-layout">
+    <!-- Left Collapsible Sidebar -->
+    <aside id="vl-sidebar" class="vl-sidebar">
+      <ul class="vl-nav-list">
+        <li><button class="vl-nav-btn" data-tab="aim" onclick="switchTab('aim')">Aim</button></li>
+        <li><button class="vl-nav-btn active" data-tab="theory" onclick="switchTab('theory')">Theory</button></li>
+        <li><button class="vl-nav-btn" data-tab="pretest" onclick="switchTab('pretest')">Pretest</button></li>
+        <li><button class="vl-nav-btn" data-tab="procedure" onclick="switchTab('procedure')">Procedure</button></li>
+        <li><button class="vl-nav-btn" data-tab="simulation" onclick="switchTab('simulation')">Simulation</button></li>
+        <li><button class="vl-nav-btn" data-tab="posttest" onclick="switchTab('posttest')">Posttest</button></li>
+        <li><button class="vl-nav-btn" data-tab="references" onclick="switchTab('references')">References</button></li>
+        <li><button class="vl-nav-btn" data-tab="contributors" onclick="switchTab('contributors')">Contributors</button></li>
+        <li><button class="vl-nav-btn" data-tab="feedback" onclick="switchTab('feedback')">Feedback</button></li>
+      </ul>
+    </aside>
+
+    <!-- Mobile Sidebar Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div class="mobile-drawer-bg" onclick="toggleMobileDrawer(false)"></div>
+      <div class="mobile-drawer-panel">
+        <div style="padding: 0 20px 12px; border-bottom: 1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center;">
+          <strong style="color: var(--vl-navy); font-size: 15px;">Experiment Menu</strong>
+          <button onclick="toggleMobileDrawer(false)" style="border:none; background:none; font-size:22px; cursor:pointer; color:#64748b;">&times;</button>
+        </div>
+        <ul class="vl-nav-list" style="margin-top:8px;">
+          <li><button class="vl-nav-btn" data-tab="aim" onclick="switchTab('aim'); toggleMobileDrawer(false);">Aim</button></li>
+          <li><button class="vl-nav-btn active" data-tab="theory" onclick="switchTab('theory'); toggleMobileDrawer(false);">Theory</button></li>
+          <li><button class="vl-nav-btn" data-tab="pretest" onclick="switchTab('pretest'); toggleMobileDrawer(false);">Pretest</button></li>
+          <li><button class="vl-nav-btn" data-tab="procedure" onclick="switchTab('procedure'); toggleMobileDrawer(false);">Procedure</button></li>
+          <li><button class="vl-nav-btn" data-tab="simulation" onclick="switchTab('simulation'); toggleMobileDrawer(false);">Simulation</button></li>
+          <li><button class="vl-nav-btn" data-tab="posttest" onclick="switchTab('posttest'); toggleMobileDrawer(false);">Posttest</button></li>
+          <li><button class="vl-nav-btn" data-tab="references" onclick="switchTab('references'); toggleMobileDrawer(false);">References</button></li>
+          <li><button class="vl-nav-btn" data-tab="contributors" onclick="switchTab('contributors'); toggleMobileDrawer(false);">Contributors</button></li>
+          <li><button class="vl-nav-btn" data-tab="feedback" onclick="switchTab('feedback'); toggleMobileDrawer(false);">Feedback</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="vl-main">
+      <h1 class="vl-exp-title">Characterization of Laser Diode Light-Current (L-I) and Spectral Profiles</h1>
+
+      <!-- ==================== TAB 1: AIM ==================== -->
+      <section id="tab-aim" class="tab-panel">
+        <h2 class="vl-subheading">Aim</h2>
+        <p class="vl-prose">
+          To study and characterize the Light-Current (L–I) transfer curve and optical spectral profiles of semiconductor laser diodes under varying drive currents and junction temperatures.
+        </p>
+        <ul class="vl-list">
+          <li>Measure the optical output power (<em>P</em>) as a function of drive current (<em>I</em>) and distinguish between the spontaneous emission (LED) and stimulated emission (lasing) regimes.</li>
+          <li>Determine the <strong>Threshold Current (I<sub>th</sub>)</strong> and <strong>Slope Efficiency (&eta;<sub>s</sub>)</strong> from the linear lasing region of the L–I curve.</li>
+          <li>Investigate the effect of junction temperature (<em>T</em>) on threshold current and peak emission wavelength redshift.</li>
+          <li>Observe the optical spectral narrowing and longitudinal mode structure of Fabry-Pérot (FP) and Distributed Feedback (DFB) laser diodes using the Optical Spectrum Analyzer (OSA) view.</li>
+        </ul>
+        <div style="margin-top: 20px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="switchTab('theory')">Read Theory &rarr;</button>
+          <button class="btn btn-accent" onclick="switchTab('simulation')">Open Simulation &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: THEORY (DEFAULT) ==================== -->
+      <section id="tab-theory" class="tab-panel active">
+        <h2 class="vl-subheading">Introduction</h2>
+        <p class="vl-prose">
+          Semiconductor laser diodes are compact, electrically pumped coherent light sources widely used in optical fiber communication systems. Laser action occurs within a forward-biased <strong>p–n junction</strong> formed by direct-bandgap semiconductor materials (such as AlGaInP, GaAs/AlGaAs, or InGaAsP). When forward current is applied, electrons and holes are injected into the active region where radiative recombination generates photons.
+        </p>
+        <p class="vl-prose">
+          At low injection currents (below threshold), the device operates like a Light-Emitting Diode (LED), emitting low-power, broad-spectrum incoherent light through <strong>spontaneous emission</strong>. Once the drive current exceeds the <strong>threshold current (I<sub>th</sub>)</strong>, population inversion is achieved so that optical gain from <strong>stimulated emission</strong> overcomes internal cavity and facet losses. The cleaved <strong>Fabry-Pérot resonator</strong> provides optical feedback, resulting in coherent, narrow-linewidth laser emission whose power rises sharply with current.
+        </p>
+
+        <!-- Minimal Academic SVG Diagram -->
+        <div class="vl-figure-box">
+          <svg viewBox="0 0 640 190" style="width:100%; max-width:580px; height:auto;" xmlns="http://www.w3.org/2000/svg">
+            <rect x="160" y="18" width="240" height="12" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+            <text x="280" y="12" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">Anode (+) Contact — Drive Current I</text>
+
+            <rect x="140" y="30" width="280" height="40" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2"/>
+            <text x="280" y="54" text-anchor="middle" font-size="12" fill="#1e40af" font-weight="600">p-type Cladding Layer</text>
+
+            <rect x="140" y="70" width="280" height="24" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+            <text x="280" y="86" text-anchor="middle" font-size="11.5" fill="#991b1b" font-weight="700">Active Gain Region (p–n Junction)</text>
+
+            <rect x="140" y="94" width="280" height="42" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+            <text x="280" y="119" text-anchor="middle" font-size="12" fill="#065f46" font-weight="600">n-type Substrate</text>
+
+            <rect x="160" y="136" width="240" height="12" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+            <text x="280" y="164" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">Cathode (&minus;) Heat Sink / TEC Mount</text>
+
+            <!-- Cavity Mirrors -->
+            <rect x="132" y="30" width="8" height="106" fill="#334155"/>
+            <text x="74" y="80" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">HR Mirror</text>
+            <text x="74" y="94" text-anchor="middle" font-size="10" fill="#64748b">(R &approx; 95%)</text>
+
+            <rect x="420" y="30" width="6" height="106" fill="#64748b"/>
+            <text x="436" y="46" text-anchor="start" font-size="10.5" fill="#334155" font-weight="600">Output Facet (R &approx; 30%)</text>
+
+            <!-- Coherent Output Beam -->
+            <line x1="426" y1="82" x2="600" y2="82" stroke="#dc2626" stroke-width="3"/>
+            <polygon points="600,82 590,77 590,87" fill="#dc2626"/>
+            <text x="515" y="104" text-anchor="middle" font-size="11.5" fill="#b91c1c" font-weight="600">Coherent Laser Output</text>
+          </svg>
+          <div class="vl-figure-caption">Figure 1: Cross-sectional schematic of a Fabry-Pérot semiconductor laser diode cavity.</div>
+        </div>
+
+        <h2 class="vl-subheading">Light–Current (L–I) &amp; Thermal Equations</h2>
+        <p class="vl-prose">
+          Above the threshold current <em>I<sub>th</sub></em>, the emitted optical power <em>P(I)</em> increases linearly with drive current with a proportionality constant called the <strong>slope efficiency (&eta;<sub>s</sub>)</strong>:
+        </p>
+        <div class="vl-formula">
+          P(I) = &eta;<sub>s</sub> &middot; (I &minus; I<sub>th</sub>) + P<sub>spont</sub> &nbsp;&nbsp; for I &ge; I<sub>th</sub> &nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp; &eta;<sub>s</sub> = dP / dI &nbsp;(mW/mA)
+        </div>
+
+        <p class="vl-prose">
+          Because non-radiative recombination and carrier leakage increase with junction temperature <em>T</em>, the threshold current rises exponentially according to Pankove&rsquo;s empirical relation, where <em>T<sub>0,char</sub></em> is the characteristic temperature of the diode:
+        </p>
+        <div class="vl-formula">
+          I<sub>th</sub>(T) = I<sub>th0</sub> &middot; exp((T &minus; T<sub>0</sub>) / T<sub>0,char</sub>) &nbsp;&nbsp;&nbsp;&nbsp;(with reference T<sub>0</sub> = 25 &deg;C)
+        </div>
+
+        <h2 class="vl-subheading">Optical Spectral Profile &amp; Thermal Shift</h2>
+        <p class="vl-prose">
+          Below threshold, the optical spectrum is a wide spontaneous emission envelope (FWHM &approx; 20–30 nm). Above threshold, resonant cavity modes satisfying <em>m&lambda; = 2 n<sub>g</sub> L</em> are strongly amplified, narrowing the spectrum into discrete <strong>Fabry-Pérot longitudinal modes</strong> (or a single dominant mode in a <strong>DFB laser</strong>). Increasing temperature shrinks the semiconductor bandgap and raises the refractive index, causing a linear thermal wavelength redshift:
+        </p>
+        <div class="vl-formula">
+          &lambda;<sub>p</sub>(T) = &lambda;<sub>0</sub> + (d&lambda;/dT) &middot; (T &minus; 25&deg;C) &nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp; Mode Spacing: &Delta;&lambda; = &lambda;<sub>0</sub><sup>2</sup> / (2 n<sub>g</sub> L)
+        </div>
+
+        <div style="margin-top: 22px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="switchTab('simulation')">Proceed to Simulation &rarr;</button>
+          <button class="btn btn-outline" onclick="switchTab('references')">View References</button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: PRETEST ==================== -->
+      <section id="tab-pretest" class="tab-panel">
+        <h2 class="vl-subheading">Pretest</h2>
+        <p class="vl-prose">Check your foundational understanding before performing the virtual experiment.</p>
+        <div id="pretest-container"></div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px;">
+          <button class="btn btn-primary" onclick="gradeQuiz('pretest')">Submit Pretest</button>
+          <button class="btn btn-outline" onclick="resetQuiz('pretest')">Reset</button>
+          <span id="pretest-score" style="font-weight:700; color:var(--vl-navy); font-size:14.5px; margin-left:6px;"></span>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: PROCEDURE ==================== -->
+      <section id="tab-procedure" class="tab-panel">
+        <h2 class="vl-subheading">Procedure</h2>
+        <ol class="vl-list">
+          <li>Open the <strong>Simulation</strong> tab from the left navigation menu.</li>
+          <li>Select a <strong>Laser Diode</strong> from the dropdown menu (650 nm Visible Red FP, 850 nm GaAs NIR FP, 1310 nm InGaAsP FP, or 1550 nm InGaAsP DFB).</li>
+          <li>Set the <strong>Junction Temperature (T)</strong> to <strong>25 &deg;C</strong> using the temperature slider.</li>
+          <li>Gradually vary the <strong>Drive Current (I)</strong> from 0 mA to 100 mA. Observe the transition on the 2D optical bench from a faint diffuse cone (spontaneous LED emission below <em>I<sub>th</sub></em>) to a crisp, collimated laser beam (stimulated emission above <em>I<sub>th</sub></em>).</li>
+          <li>Click <strong>Record Reading</strong> at several current values (at least 3 points above threshold) — or click <strong>Auto Sweep</strong> — to log observations into the table and plot points on the L–I graph.</li>
+          <li>Inspect the <strong>Optical Spectral Profile (OSA)</strong> graph to observe spectral narrowing above threshold and compare multi-mode Fabry-Pérot peaks against the single-mode DFB spectrum.</li>
+          <li>Increase the junction temperature to <strong>40 &deg;C</strong> or <strong>50 &deg;C</strong> and observe the upward shift in <em>I<sub>th</sub></em> on the L–I curve and the wavelength redshift on the OSA graph.</li>
+          <li>Review the linear-regression <strong>Calculated Parameters</strong> (estimated <em>I<sub>th</sub></em> and slope efficiency <em>&eta;<sub>s</sub></em>) and click <strong>Export CSV</strong> if you wish to download your lab data.</li>
+        </ol>
+        <button class="btn btn-accent" onclick="switchTab('simulation')">Go to Simulation &rarr;</button>
+      </section>
+
+      <!-- ==================== TAB 5: SIMULATION (CLEAN 2D LAB) ==================== -->
+      <section id="tab-simulation" class="tab-panel sim-panel">
+        <!-- Clean Control Bar -->
+        <div class="sim-controls">
+          <div class="ctrl-group">
+            <label for="diode-select">Laser Diode Type</label>
+            <select id="diode-select" class="ctrl-select" onchange="onDiodeChange()">
+              <option value="650">650 nm Visible Red FP</option>
+              <option value="850">850 nm GaAs NIR FP</option>
+              <option value="1310">1310 nm InGaAsP FP</option>
+              <option value="1550">1550 nm InGaAsP DFB</option>
+            </select>
+          </div>
+
+          <div class="ctrl-group">
+            <label for="current-slider">
+              <span>Drive Current (I)</span>
+              <span id="lbl-current" class="val-readout">0.0 mA</span>
+            </label>
+            <input id="current-slider" class="ctrl-range" type="range" min="0" max="100" step="1" value="0" oninput="onCurrentChange(this.value)" />
+          </div>
+
+          <div class="ctrl-group">
+            <label for="temp-slider">
+              <span>Temperature (T)</span>
+              <span id="lbl-temp" class="val-readout">25 &deg;C</span>
+            </label>
+            <input id="temp-slider" class="ctrl-range" type="range" min="15" max="55" step="1" value="25" oninput="onTempChange(this.value)" />
+          </div>
+
+          <div class="sim-btn-group">
+            <button type="button" class="btn btn-primary btn-sm" onclick="recordReading()">Record Reading</button>
+            <button type="button" id="sweep-btn" class="btn btn-accent btn-sm" onclick="toggleAutoSweep()">Auto Sweep</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetSimulation()">Reset</button>
+          </div>
+        </div>
+
+        <!-- Clean 2D Optical Bench Visual + 4 Readout Tiles -->
+        <div class="sim-bench-card">
+          <div class="sim-bench-header">
+            <span>2D Optical Bench — Laser Diode Characterization Setup</span>
+            <span id="bench-diode-note" style="font-weight:500; color:var(--vl-muted);">650 nm Visible Red FP</span>
+          </div>
+
+          <div class="sim-bench-svg-wrap">
+            <svg viewBox="0 0 860 155" style="width:100%; height:auto; display:block;" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="soft-glow" x="-20%" y="-40%" width="140%" height="180%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Connecting Leads -->
+              <line x1="168" y1="70" x2="225" y2="70" stroke="#ef4444" stroke-width="2.5"/>
+              <line x1="168" y1="84" x2="225" y2="84" stroke="#60a5fa" stroke-width="2.5"/>
+
+              <!-- 1. Current Source -->
+              <rect x="20" y="34" width="148" height="86" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+              <text x="94" y="55" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cbd5e1">CURRENT SOURCE</text>
+              <rect x="34" y="66" width="120" height="36" rx="4" fill="#0f172a" stroke="#334155"/>
+              <text id="svg-curr" x="144" y="90" text-anchor="end" font-family="monospace" font-size="16" font-weight="700" fill="#38bdf8">0.0 mA</text>
+
+              <!-- 2. Laser Diode Mount -->
+              <rect x="225" y="42" width="110" height="70" rx="5" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+              <rect x="335" y="64" width="12" height="26" rx="2" fill="#cbd5e1"/>
+              <text x="280" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="#f8fafc">LASER DIODE</text>
+              <text id="svg-temp" x="280" y="88" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#34d399">TEC: 25&deg;C</text>
+
+              <!-- Live Optical Beam Layer -->
+              <polygon id="svg-led-cone" points="347,77 670,34 670,120" fill="#ef4444" opacity="0"/>
+              <line id="svg-laser-beam" x1="347" y1="77" x2="670" y2="77" stroke="#ef4444" stroke-width="3.5" opacity="0" filter="url(#soft-glow)"/>
+
+              <!-- Collimating Lens (Minimal) -->
+              <ellipse cx="445" cy="77" rx="5" ry="30" fill="#7dd3fc" fill-opacity="0.25" stroke="#7dd3fc" stroke-width="1.5"/>
+              <text x="445" y="124" text-anchor="middle" font-size="10" fill="#94a3b8">Lens</text>
+
+              <!-- 3. Photodetector / OSA -->
+              <rect x="670" y="54" width="12" height="46" rx="2" fill="#475569" stroke="#94a3b8"/>
+              <circle id="svg-pd-dot" cx="676" cy="77" r="5" fill="#0f172a"/>
+              <rect x="682" y="34" width="158" height="86" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+              <text x="761" y="55" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cbd5e1">PHOTODETECTOR / OSA</text>
+              <rect x="696" y="66" width="130" height="36" rx="4" fill="#0f172a" stroke="#334155"/>
+              <text id="svg-pwr" x="816" y="90" text-anchor="end" font-family="monospace" font-size="16" font-weight="700" fill="#4ade80">0.00 mW</text>
+            </svg>
+          </div>
+
+          <!-- 4 Clean Numeric Readout Tiles -->
+          <div class="readout-grid">
+            <div class="readout-tile">
+              <div class="readout-label">Drive Current (I)</div>
+              <div id="tile-current" class="readout-val">0.0 mA</div>
+            </div>
+            <div class="readout-tile">
+              <div class="readout-label">Optical Power (P)</div>
+              <div id="tile-power" class="readout-val">0.00 mW</div>
+            </div>
+            <div class="readout-tile">
+              <div class="readout-label">Peak Wavelength (&lambda;<sub>p</sub>)</div>
+              <div id="tile-lambda" class="readout-val">--- nm</div>
+            </div>
+            <div class="readout-tile">
+              <div class="readout-label">Operating Regime</div>
+              <div id="tile-regime" class="readout-val" style="font-size:14.5px;">Off / Zero Bias</div>
+              <div id="tile-ith" class="readout-sub">I<sub>th</sub> = 30.0 mA</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Side-by-Side High-DPI HTML5 Canvas Graphs -->
+        <div class="graphs-grid">
+          <div class="graph-card">
+            <div class="graph-title">
+              <span>L–I Characteristic Curve</span>
+              <span class="graph-tag">P (mW) vs. I (mA)</span>
+            </div>
+            <div class="canvas-box">
+              <canvas id="li-canvas"></canvas>
+            </div>
+          </div>
+
+          <div class="graph-card">
+            <div class="graph-title">
+              <span>Optical Spectral Profile (OSA)</span>
+              <span id="osa-tag" class="graph-tag">Fabry-Pérot</span>
+            </div>
+            <div class="canvas-box">
+              <canvas id="osa-canvas"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Observation Table & Calculated Parameters Bar -->
+        <div class="obs-card">
+          <div class="obs-header">
+            <h3 class="obs-title">Observation Table</h3>
+            <button type="button" class="btn btn-outline btn-sm" onclick="exportCSV()">Export CSV</button>
+          </div>
+
+          <div id="calc-params-bar" class="calc-bar">
+            <span>Calculated Parameters (Linear Regression):</span>
+            <span>Estimated I<sub>th</sub> = <strong id="est-ith">-- mA</strong></span>
+            <span>Slope Efficiency &eta;<sub>s</sub> = <strong id="est-slope">-- mW/mA</strong></span>
+            <span id="est-note" style="color:var(--vl-muted); font-size:12px;">(Record 3+ lasing points for active diode &amp; temp)</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="vl-table">
+              <thead>
+                <tr>
+                  <th>S.No.</th>
+                  <th>Diode</th>
+                  <th>Temp (&deg;C)</th>
+                  <th>Current (mA)</th>
+                  <th>Power (mW)</th>
+                  <th>Peak &lambda; (nm)</th>
+                  <th>Regime</th>
+                </tr>
+              </thead>
+              <tbody id="obs-tbody">
+                <tr>
+                  <td colspan="7" style="text-align:center; color:#94a3b8; padding:18px;">
+                    No readings recorded yet. Adjust Drive Current and click <strong>Record Reading</strong> or <strong>Auto Sweep</strong>.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: POSTTEST ==================== -->
+      <section id="tab-posttest" class="tab-panel">
+        <h2 class="vl-subheading">Posttest</h2>
+        <p class="vl-prose">Evaluate your understanding of laser diode L–I and spectral characterization after completing the experiment.</p>
+        <div id="posttest-container"></div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px;">
+          <button class="btn btn-primary" onclick="gradeQuiz('posttest')">Submit Posttest</button>
+          <button class="btn btn-outline" onclick="resetQuiz('posttest')">Reset</button>
+          <span id="posttest-score" style="font-weight:700; color:var(--vl-navy); font-size:14.5px; margin-left:6px;"></span>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 7: REFERENCES (REDESIGNED WITH CLICKABLE LINKS) ==================== -->
+      <section id="tab-references" class="tab-panel">
+        <h2 class="vl-subheading">References</h2>
+        <p class="vl-prose" style="margin-bottom:20px;">
+          The following academic courses, technical application notes, and foundational textbooks provide further reading on semiconductor laser diode L–I and spectral characterization.
+        </p>
+
+        <!-- Category A -->
+        <div class="ref-category">
+          <h3 class="ref-category-title">Category A: Virtual Labs &amp; Academic Courses</h3>
+          <ul class="ref-list">
+            <li class="ref-item">
+              <div class="ref-header">
+                1. Virtual Labs (IIT Roorkee, MoE Govt. of India) &mdash;
+                <a class="ref-link" href="https://oc-iitr.vlabs.ac.in/exp/characterization-laser-diode/theory.html" target="_blank" rel="noopener noreferrer">
+                  Characterisation of LASER Diode &mdash; Theory &amp; Lab Manual
+                  <svg class="ref-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+              <p class="ref-desc">Official Virtual Labs experiment theory covering p–n junction lasing, threshold current, and L–I characteristics.</p>
+            </li>
+            <li class="ref-item">
+              <div class="ref-header">
+                2. Virtual Labs (IIT Roorkee, MoE Govt. of India) &mdash;
+                <a class="ref-link" href="https://oc-iitr.vlabs.ac.in/exp/characterization-laser-diode/references.html" target="_blank" rel="noopener noreferrer">
+                  Characterisation of LASER Diode &mdash; Official Reference List
+                  <svg class="ref-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+              <p class="ref-desc">Curated bibliography and recommended study materials from the IIT Roorkee Optical Communication Virtual Lab.</p>
+            </li>
+            <li class="ref-item">
+              <div class="ref-header">
+                3. NPTEL (IIT Delhi, Prof. M. R. Shenoy) &mdash;
+                <a class="ref-link" href="https://nptel.ac.in/courses/115102103" target="_blank" rel="noopener noreferrer">
+                  Semiconductor Optoelectronics (Course 115102103)
+                  <svg class="ref-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+              <p class="ref-desc">Comprehensive university video lecture series on semiconductor optical sources, rate equations, and laser diode physics.</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Category B -->
+        <div class="ref-category">
+          <h3 class="ref-category-title">Category B: Technical Guides &amp; Application Notes</h3>
+          <ul class="ref-list">
+            <li class="ref-item">
+              <div class="ref-header">
+                4. RP Photonics Encyclopedia &mdash;
+                <a class="ref-link" href="https://www.rp-photonics.com/laser_diode_testing.html" target="_blank" rel="noopener noreferrer">
+                  Laser Diode Testing (L–I–V &amp; Spectral Characterization)
+                  <svg class="ref-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+              <p class="ref-desc">Concise encyclopedia overview of L–I–V curve measurement, threshold extraction, and optical spectrum analysis.</p>
+            </li>
+            <li class="ref-item">
+              <div class="ref-header">
+                5. Newport (MKS Instruments) &mdash;
+                <a class="ref-link" href="https://www.newport.com/n/laser-diode-characterization" target="_blank" rel="noopener noreferrer">
+                  Laser Diode Characterization and Control
+                  <svg class="ref-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+              <p class="ref-desc">Practical instrumentation guide on precision current driving, TEC temperature stabilization, and optical power measurement.</p>
+            </li>
+            <li class="ref-item">
+              <div class="ref-header">
+                6. MKS Instruments / ILX Lightwave &mdash;
+                <a class="ref-link" href="https://api.p1.mks.com/medias/sys_master/images/images/h8a/hde/8797287514142/Test-and-Characterization-of-Laser-Diodes-App-Note-1.pdf" target="_blank" rel="noopener noreferrer">
+                  Application Note #1: Test and Characterization of Laser Diodes (PDF)
+                  <svg class="ref-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+              <p class="ref-desc">Detailed industry application note explaining L–I–V testing, slope efficiency, kink detection, and thermal characterization.</p>
+            </li>
+            <li class="ref-item">
+              <div class="ref-header">
+                7. Thorlabs Technical Publications &mdash;
+                <a class="ref-link" href="https://www.thorlabs.com/laser-diode-tutorial" target="_blank" rel="noopener noreferrer">
+                  Laser Diode Tutorial: Operation, Handling &amp; Mounting
+                  <svg class="ref-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+              <p class="ref-desc">Hands-on laboratory tutorial covering laser diode operating principles, ESD protection, and optical bench alignment.</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Category C -->
+        <div class="ref-category">
+          <h3 class="ref-category-title">Category C: Textbooks &amp; Foundational Literature</h3>
+          <ul class="ref-list">
+            <li class="ref-item">
+              <div class="ref-header">
+                8. Govind P. Agrawal,
+                <a class="ref-link" href="https://www.wileyindia.com/fiber-optic-communication-systems-5ed-an-indian-adaptation.html" target="_blank" rel="noopener noreferrer">
+                  &ldquo;Fiber-Optic Communication Systems&rdquo;, 5th Edition (Indian Adaptation), Wiley India
+                  <svg class="ref-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+              <p class="ref-desc">Standard graduate/undergraduate textbook covering Fabry-Pérot and DFB laser transmitters, spectral linewidth, and modulation.</p>
+            </li>
+            <li class="ref-item">
+              <div class="ref-header">
+                9. Gerd Keiser, &ldquo;Optical Fiber Communications&rdquo;, McGraw-Hill Education
+              </div>
+              <p class="ref-desc">Standard reference textbook — see chapters on Optical Sources &amp; Semiconductor Laser Diodes for L–I and thermal modeling.</p>
+            </li>
+            <li class="ref-item">
+              <div class="ref-header">
+                10. H. Kressel and M. Ettenberg, &ldquo;Low-Threshold Double Heterojunction AlGaAs/GaAs Laser Diodes: Theory and Experiment&rdquo;, <em>Journal of Applied Physics</em>, Vol. 47, No. 8, pp. 3533–3537, 1976.
+              </div>
+              <p class="ref-desc">Foundational research paper detailing double-heterojunction threshold current density and temperature dependence.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 8: CONTRIBUTORS ==================== -->
+      <section id="tab-contributors" class="tab-panel">
+        <h2 class="vl-subheading">Contributors</h2>
+        <div class="table-wrap" style="max-height:none;">
+          <table class="vl-table">
+            <thead>
+              <tr>
+                <th style="width:32%;">Role / Field</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Experiment Title</strong></td>
+                <td>Characterization of Laser Diode Light-Current (L-I) and Spectral Profiles</td>
+              </tr>
+              <tr>
+                <td><strong>Department</strong></td>
+                <td>Department of Electrical Engineering</td>
+              </tr>
+              <tr>
+                <td><strong>Laboratory</strong></td>
+                <td>Optical Communication Virtual Lab</td>
+              </tr>
+              <tr>
+                <td><strong>Initiative</strong></td>
+                <td>Virtual Labs Consortium (An MoE Govt of India Initiative)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 9: FEEDBACK ==================== -->
+      <section id="tab-feedback" class="tab-panel" style="max-width:640px;">
+        <h2 class="vl-subheading">Feedback</h2>
+        <p class="vl-prose">Please share your feedback to help us improve this virtual laboratory experiment.</p>
+        <form id="feedback-form" onsubmit="submitFeedback(event)" style="background:var(--vl-bg-soft); border:1px solid var(--vl-border); border-radius:8px; padding:18px 20px;">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="fb-name">Full Name *</label>
+              <input id="fb-name" class="form-input" type="text" required placeholder="Your name" />
+            </div>
+            <div class="form-field">
+              <label for="fb-email">Email Address *</label>
+              <input id="fb-email" class="form-input" type="email" required placeholder="you@example.com" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="fb-rating">Overall Rating</label>
+            <select id="fb-rating" class="form-input">
+              <option value="5">5 - Excellent</option>
+              <option value="4">4 - Very Good</option>
+              <option value="3">3 - Good</option>
+              <option value="2">2 - Fair</option>
+              <option value="1">1 - Needs Improvement</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="fb-comments">Comments *</label>
+            <textarea id="fb-comments" class="form-textarea" rows="4" required placeholder="Write your suggestions or comments..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit Feedback</button>
+          <div id="fb-confirm" style="display:none; margin-top:12px; padding:10px 12px; border-radius:6px; background:#f0fdf4; border:1px solid #bbf7d0; color:#166534; font-size:13.5px;">
+            Thank you! Your feedback has been submitted successfully.
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODALS (RATE ME & REPORT A BUG) ==================== -->
+  <div id="rate-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Rate This Experiment</h3>
+        <button class="modal-close" onclick="closeModal('rate-modal')">&times;</button>
+      </div>
+      <p style="font-size:14px; color:var(--vl-muted); margin-top:0;">Select a star rating for this Virtual Lab:</p>
+      <div style="display:flex; justify-content:center; gap:8px; margin:16px 0;" id="modal-stars">
+        <button type="button" onclick="setRating(1)" style="border:none; background:none; font-size:28px; cursor:pointer; color:#f5c518;">&#9733;</button>
+        <button type="button" onclick="setRating(2)" style="border:none; background:none; font-size:28px; cursor:pointer; color:#f5c518;">&#9733;</button>
+        <button type="button" onclick="setRating(3)" style="border:none; background:none; font-size:28px; cursor:pointer; color:#f5c518;">&#9733;</button>
+        <button type="button" onclick="setRating(4)" style="border:none; background:none; font-size:28px; cursor:pointer; color:#f5c518;">&#9733;</button>
+        <button type="button" onclick="setRating(5)" style="border:none; background:none; font-size:28px; cursor:pointer; color:#cbd5e1;">&#9733;</button>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('rate-modal')">Cancel</button>
+        <button class="btn btn-primary btn-sm" onclick="submitRating()">Submit</button>
+      </div>
     </div>
   </div>
 
-  <!-- Offscreen Canvases for 3D Monitors, Theory, Table & Sign (All High Definition 1024x768) -->
-  <div class="offscreen-canvas">
-    <canvas id="liChartCanvas" width="1024" height="768"></canvas>
-    <canvas id="specChartCanvas" width="1024" height="768"></canvas>
-    <canvas id="floorCanvas" width="256" height="256"></canvas>
-    <canvas id="breadboardCanvas" width="256" height="256"></canvas>
-    <canvas id="warningSignCanvas" width="1024" height="512"></canvas>
-    <canvas id="theoryCanvas" width="1024" height="768"></canvas>
-    <canvas id="obsTableCanvas" width="1024" height="768"></canvas>
+  <div id="bug-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Report a Bug</h3>
+        <button class="modal-close" onclick="closeModal('bug-modal')">&times;</button>
+      </div>
+      <form onsubmit="submitBug(event)">
+        <div class="form-field">
+          <label for="bug-desc">Issue Description *</label>
+          <textarea id="bug-desc" class="form-textarea" rows="3" required placeholder="Briefly describe the issue..."></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('bug-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Submit Report</button>
+        </div>
+      </form>
+    </div>
   </div>
 
-  <a-scene xr-mode-ui="XRMode: xr" renderer="antialias: true; colorManagement: true;">
+  <div id="toast" class="toast"></div>
 
-    <!-- ========================================== -->
-    <!-- 1. LIGHTING (Authentic Lab Illumination)  -->
-    <!-- ========================================== -->
-    <a-entity light="type: ambient; color: #8899aa; intensity: 0.75"></a-entity>
-    <a-entity light="type: directional; color: #ffffff; intensity: 0.85" position="1 4 2"></a-entity>
-    <a-entity light="type: point; color: #38bdf8; intensity: 0.6; distance: 4" position="0 1.5 -1.2"></a-entity>
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. LASER DIODE MODELS
+    const DIODES = {
+      '650':  { id: '650',  name: '650 nm Visible Red FP', type: 'FP',  lambda0: 650.0,  ith0: 30.0, slope0: 0.65, t0: 85.0,  dLambdaDT: 0.28, modeSpacing: 0.40, spontFwhm: 22, color: '#ef4444' },
+      '850':  { id: '850',  name: '850 nm GaAs NIR FP',    type: 'FP',  lambda0: 850.0,  ith0: 22.0, slope0: 0.55, t0: 110.0, dLambdaDT: 0.30, modeSpacing: 0.50, spontFwhm: 25, color: '#a855f7' },
+      '1310': { id: '1310', name: '1310 nm InGaAsP FP',    type: 'FP',  lambda0: 1310.0, ith0: 18.0, slope0: 0.42, t0: 65.0,  dLambdaDT: 0.34, modeSpacing: 0.85, spontFwhm: 30, color: '#0ea5e9' },
+      '1550': { id: '1550', name: '1550 nm InGaAsP DFB',   type: 'DFB', lambda0: 1550.0, ith0: 15.0, slope0: 0.38, t0: 60.0,  dLambdaDT: 0.11, modeSpacing: 0.90, spontFwhm: 28, color: '#10b981' }
+    };
 
-    <!-- ========================================== -->
-    <!-- 2. LAB ROOM (Floor, Walls, Ceiling)       -->
-    <!-- ========================================== -->
-    <!-- Lab Tiled Floor -->
-    <a-plane id="lab-floor" position="0 0 0" rotation="-90 0 0" width="12" height="12" material="src: #floorCanvas; repeat: 12 12; roughness: 0.3"></a-plane>
-    <!-- Ceiling -->
-    <a-plane position="0 3.6 0" rotation="90 0 0" width="12" height="12" color="#0f172a"></a-plane>
-    <!-- Fluorescent Light Tubes -->
-    <a-box position="0 3.55 -1.2" width="0.3" height="0.05" depth="3.5" color="#ffffff" material="emissive: #e0f2fe; emissiveIntensity: 1"></a-box>
-    <a-box position="-3 3.55 -1.2" width="0.3" height="0.05" depth="3.5" color="#ffffff" material="emissive: #e0f2fe; emissiveIntensity: 0.8"></a-box>
-    <a-box position="3 3.55 -1.2" width="0.3" height="0.05" depth="3.5" color="#ffffff" material="emissive: #e0f2fe; emissiveIntensity: 0.8"></a-box>
+    const state = {
+      activeTab: 'theory',
+      diodeId: '650',
+      current: 0,
+      temp: 25,
+      readings: [],
+      sweepTimer: null,
+      rating: 4
+    };
 
-    <!-- Lab Walls with Lower Wainscot Baseboard -->
-    <!-- Front/North Wall -->
-    <a-box position="0 2.2 -5.5" width="12" height="2.8" depth="0.1" color="#1e293b"></a-box>
-    <a-box position="0 0.4 -5.48" width="12" height="0.8" depth="0.1" color="#0f172a"></a-box>
+    // 2. PHYSICS CALCULATIONS
+    function getIth(d, T) {
+      return d.ith0 * Math.exp((T - 25.0) / d.t0);
+    }
 
-    <!-- Back/South Wall -->
-    <a-box position="0 1.8 5.5" width="12" height="3.6" depth="0.1" color="#1e293b"></a-box>
-    <!-- Left/West Wall -->
-    <a-box position="-5.5 1.8 0" width="0.1" height="3.6" depth="12" color="#172033"></a-box>
-    <!-- Right/East Wall -->
-    <a-box position="5.5 1.8 0" width="0.1" height="3.6" depth="12" color="#172033"></a-box>
+    function getSlope(d, T) {
+      return d.slope0 * Math.max(0.6, 1 - 0.004 * (T - 25.0));
+    }
 
-    <!-- Emojified Laser Warning Safety Sign (Z = -5.38 eliminates Z-fighting completely) -->
-    <a-plane id="warning-sign" position="0 2.6 -5.38" width="2.4" height="1.2" material="src: #warningSignCanvas; shader: flat; side: double;"></a-plane>
+    function getPower(d, I, T) {
+      if (I <= 0) return 0;
+      const ith = getIth(d, T);
+      const slope = getSlope(d, T);
+      const pSpont = 0.20 * (I / (I + 12));
+      if (I < ith) {
+        return pSpont + 0.06 * Math.exp((I - ith) / 3.5);
+      }
+      const dI = I - ith;
+      const rollover = 1 + 0.00004 * (1 + Math.max(0, T - 25) * 0.04) * dI * dI;
+      return pSpont + 0.06 + (slope * dI) / rollover;
+    }
 
-    <!-- Storage Counter & Equipment (Right side of room) -->
-    <a-box position="4.2 0.45 -1.5" width="1.2" height="0.9" depth="3" color="#334155" roughness="0.5"></a-box>
-    <a-box position="4.2 0.98 -1.8" width="0.4" height="0.22" depth="0.3" color="#0f172a">
-      <a-plane position="-0.08 0.02 0.152" width="0.18" height="0.12" color="#0284c7"></a-plane>
-    </a-box>
-    <a-box position="4.2 0.96 -1.1" width="0.35" height="0.18" depth="0.25" color="#475569"></a-box>
+    function getPeakLambda(d, I, T) {
+      return d.lambda0 + d.dLambdaDT * (T - 25.0) + 0.006 * I;
+    }
 
-    <!-- ========================================== -->
-    <!-- 3. CENTRAL OPTICAL BREADBOARD SETUP       -->
-    <!-- ========================================== -->
-    <a-entity position="0 0 -1.4">
-      <!-- Optical Table Bed with Threaded Grid Texture -->
-      <a-box position="0 0.85 0" width="2.5" height="0.08" depth="1.25" color="#1e2430"></a-box>
-      <a-plane id="optical-breadboard" position="0 0.891 0" rotation="-90 0 0" width="2.46" height="1.21" 
-               material="src: #breadboardCanvas; repeat: 16 8; roughness: 0.3; metalness: 0.7"></a-plane>
+    // 3. NAVIGATION & MODALS
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const el = document.getElementById('tab-' + tabId);
+      if (el) el.classList.add('active');
 
-      <!-- Table Legs -->
-      <a-cylinder position="-1.1 0.42 -0.5" radius="0.05" height="0.85" color="#0a0e17" metalness="0.8"></a-cylinder>
-      <a-cylinder position="1.1 0.42 -0.5" radius="0.05" height="0.85" color="#0a0e17" metalness="0.8"></a-cylinder>
-      <a-cylinder position="-1.1 0.42 0.5" radius="0.05" height="0.85" color="#0a0e17" metalness="0.8"></a-cylinder>
-      <a-cylinder position="1.1 0.42 0.5" radius="0.05" height="0.85" color="#0a0e17" metalness="0.8"></a-cylinder>
+      document.querySelectorAll('.vl-nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
 
-      <!-- Laser Controller Unit -->
-      <a-box position="-0.75 1.05 -0.2" width="0.45" height="0.26" depth="0.32" color="#334155">
-        <a-text value="LD CONTROLLER" position="-0.19 0.09 0.165" width="0.7" color="#cbd5e1"></a-text>
-        <a-plane position="0 0.01 0.165" width="0.38" height="0.11" color="#020617">
-          <a-text id="lcd-display" value="I: 0.0 mA\nP: 0.00 mW" position="-0.16 0 0.01" width="0.85" color="#22c55e"></a-text>
-        </a-plane>
-      </a-box>
+      if (tabId === 'simulation') {
+        requestAnimationFrame(() => {
+          updateSimUI();
+          drawGraphs();
+        });
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-      <!-- Optical Rail & Mounts -->
-      <a-box position="0.1 0.905 0" width="1.2" height="0.02" depth="0.08" color="#475569" metalness="0.8"></a-box>
+    document.getElementById('menu-toggle-btn').addEventListener('click', () => {
+      if (window.innerWidth <= 768) {
+        toggleMobileDrawer(true);
+      } else {
+        document.getElementById('vl-sidebar').classList.toggle('collapsed');
+        if (state.activeTab === 'simulation') setTimeout(drawGraphs, 220);
+      }
+    });
 
-      <!-- Laser Diode Mount -->
-      <a-cylinder position="-0.35 0.96 0" radius="0.018" height="0.12" color="#94a3b8" metalness="0.7"></a-cylinder>
-      <a-cylinder position="-0.35 1.03 0" radius="0.04" height="0.14" rotation="0 0 90" color="#334155"></a-cylinder>
-      <a-circle position="-0.279 1.03 0" radius="0.012" rotation="0 90 0" color="#000000"></a-circle>
+    function toggleMobileDrawer(open) {
+      document.getElementById('mobile-drawer').classList.toggle('open', open);
+    }
 
-      <!-- Collimating Lens -->
-      <a-cylinder position="-0.05 0.96 0" radius="0.018" height="0.12" color="#94a3b8" metalness="0.7"></a-cylinder>
-      <a-torus position="-0.05 1.03 0" radius="0.035" radius-tubular="0.006" rotation="0 90 0" color="#1e293b"></a-torus>
-      <a-circle position="-0.05 1.03 0" radius="0.029" rotation="0 90 0" color="#93c5fd" opacity="0.4" transparent="true"></a-circle>
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
 
-      <!-- Photodetector Sensor -->
-      <a-cylinder position="0.55 0.96 0" radius="0.018" height="0.12" color="#94a3b8" metalness="0.7"></a-cylinder>
-      <a-cylinder position="0.55 1.03 0" radius="0.045" height="0.14" rotation="0 0 90" color="#334155"></a-cylinder>
-      <a-circle position="0.479 1.03 0" radius="0.03" rotation="0 -90 0" color="#050811"></a-circle>
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
 
-      <!-- Active Coherent Laser Beam -->
-      <a-cylinder id="laser-beam" position="0.1 1.03 0" rotation="0 0 90" radius="0.0032" height="0.75" color="#ef4444" material="shader: flat; opacity: 0.0; transparent: true"></a-cylinder>
+    function setRating(n) {
+      state.rating = n;
+      const btns = document.querySelectorAll('#modal-stars button');
+      btns.forEach((b, i) => b.style.color = i < n ? '#f5c518' : '#cbd5e1');
+    }
 
-      <!-- 3D Monitor 1: L-I Curve (Large HD Scientific Instrument Display) -->
-      <a-entity position="-0.52 1.5 -0.26" rotation="6 14 0">
-        <!-- Bezel Casing -->
-        <a-box width="0.92" height="0.74" depth="0.025" color="#0f172a"></a-box>
-        <!-- Stand Stem & Base -->
-        <a-cylinder position="0 -0.42 0" radius="0.02" height="0.12" color="#334155" metalness="0.8"></a-cylinder>
-        <a-box position="0 -0.48 0" width="0.24" height="0.015" depth="0.18" color="#1e293b"></a-box>
-        <!-- Top Bezel Title Banner -->
-        <a-plane position="0 0.335 0.014" width="0.88" height="0.05" color="#0369a1"></a-plane>
-        <a-text value="L-I Characteristic Curve" align="center" position="0 0.335 0.016" width="1.35" color="#ffffff" font="roboto" style="bold"></a-text>
-        <!-- HD Screen Plane (Exact 4:3 Aspect Ratio for 1024x768) -->
-        <a-plane id="li-screen" position="0 -0.015 0.014" width="0.88" height="0.66" material="src: #liChartCanvas; shader: flat;"></a-plane>
-      </a-entity>
+    function submitRating() {
+      closeModal('rate-modal');
+      showToast('Thank you for rating this experiment ' + state.rating + '/5!');
+    }
 
-      <!-- 3D Monitor 2: Optical Spectrum (Large HD Scientific Instrument Display) -->
-      <a-entity position="0.52 1.5 -0.26" rotation="6 -14 0">
-        <!-- Bezel Casing -->
-        <a-box width="0.92" height="0.74" depth="0.025" color="#0f172a"></a-box>
-        <!-- Stand Stem & Base -->
-        <a-cylinder position="0 -0.42 0" radius="0.02" height="0.12" color="#334155" metalness="0.8"></a-cylinder>
-        <a-box position="0 -0.48 0" width="0.24" height="0.015" depth="0.18" color="#1e293b"></a-box>
-        <!-- Top Bezel Title Banner -->
-        <a-plane position="0 0.335 0.014" width="0.88" height="0.05" color="#991b1b"></a-plane>
-        <a-text value="Optical Emission Spectrum - 650 nm" align="center" position="0 0.335 0.016" width="1.35" color="#ffffff" font="roboto" style="bold"></a-text>
-        <!-- HD Screen Plane (Exact 4:3 Aspect Ratio for 1024x768) -->
-        <a-plane id="spec-screen" position="0 -0.015 0.014" width="0.88" height="0.66" material="src: #specChartCanvas; shader: flat;"></a-plane>
-      </a-entity>
+    function submitBug(e) {
+      e.preventDefault();
+      document.getElementById('bug-desc').value = '';
+      closeModal('bug-modal');
+      showToast('Bug report submitted. Thank you!');
+    }
 
-      <!-- Interactive Current Controller Buttons -->
-      <a-entity position="0 0.96 0.42">
-        <a-box id="btn-decrease" class="clickable" position="-0.24 0 0" width="0.13" height="0.04" depth="0.08" color="#ef4444">
-          <a-text value="- 5 mA" align="center" position="0 0.025 0" rotation="-90 0 0" width="0.8" color="#ffffff"></a-text>
-        </a-box>
-        <a-box id="btn-step-fine" class="clickable" position="-0.08 0 0" width="0.13" height="0.04" depth="0.08" color="#0284c7">
-          <a-text value="+ 1 mA" align="center" position="0 0.025 0" rotation="-90 0 0" width="0.8" color="#ffffff"></a-text>
-        </a-box>
-        <a-box id="btn-increase" class="clickable" position="0.08 0 0" width="0.13" height="0.04" depth="0.08" color="#10b981">
-          <a-text value="+ 5 mA" align="center" position="0 0.025 0" rotation="-90 0 0" width="0.8" color="#ffffff"></a-text>
-        </a-box>
-        <a-box id="btn-reset" class="clickable" position="0.24 0 0" width="0.11" height="0.04" depth="0.08" color="#64748b">
-          <a-text value="RESET" align="center" position="0 0.025 0" rotation="-90 0 0" width="0.7" color="#ffffff"></a-text>
-        </a-box>
-      </a-entity>
-    </a-entity>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+    }
 
-    <!-- ========================================================= -->
-    <!-- 4. LEFT SCREEN: CHARACTERIZATION THEORY (HIGH RESOLUTION) -->
-    <!-- ========================================================= -->
-    <a-entity position="-2.15 1.65 -1.3" rotation="0 32 0">
-      <a-box width="2.34" height="1.39" depth="0.03" color="#0f172a"></a-box>
-      <a-plane id="theory-screen" position="0 0 0.018" width="2.3" height="1.35" material="src: #theoryCanvas; shader: flat;"></a-plane>
-    </a-entity>
+    // 4. SIMULATION CONTROLS & BENCH VISUALS
+    function onDiodeChange() {
+      stopAutoSweep();
+      state.diodeId = document.getElementById('diode-select').value;
+      updateSimUI();
+      drawGraphs();
+      updateRegression();
+    }
 
-    <!-- ========================================================= -->
-    <!-- 5. RIGHT SCREEN: LIVE OBSERVATION TABLE (HIGH RESOLUTION) -->
-    <!-- ========================================================= -->
-    <a-entity position="2.15 1.65 -1.3" rotation="0 -32 0">
-      <a-box width="2.34" height="1.39" depth="0.03" color="#0f172a"></a-box>
-      <a-plane id="obs-screen" position="0 0 0.018" width="2.3" height="1.35" material="src: #obsTableCanvas; shader: flat;"></a-plane>
-    </a-entity>
+    function onCurrentChange(val) {
+      state.current = parseFloat(val) || 0;
+      document.getElementById('current-slider').value = state.current;
+      updateSimUI();
+      drawGraphs();
+    }
 
-    <!-- ========================================================= -->
-    <!-- 6. VR RIG & CAMERA (Realistic Physical Collision Limits)  -->
-    <!-- ========================================================= -->
-    <a-entity id="rig" movement-controls="controls: keyboard; fly: false; speed: 0.14" player-collider position="0 0 0.4">
-      <a-entity id="camera" camera="near: 0.05;" position="0 1.55 0" look-controls="pointerLockEnabled: false; touchEnabled: true; reverseMouseDrag: false;">
-        <a-cursor id="cursor" raycaster="objects: .clickable" cursor="fuse: false" color="#38bdf8"></a-cursor>
-      </a-entity>
-      <a-entity oculus-touch-controls="hand: left" laser-controls="hand: left" raycaster="objects: .clickable; lineColor: #38bdf8"></a-entity>
-      <a-entity oculus-touch-controls="hand: right" laser-controls="hand: right" raycaster="objects: .clickable; lineColor: #38bdf8"></a-entity>
-    </a-entity>
+    function onTempChange(val) {
+      state.temp = parseFloat(val) || 25;
+      document.getElementById('temp-slider').value = state.temp;
+      updateSimUI();
+      drawGraphs();
+      updateRegression();
+    }
 
-  </a-scene>
+    function updateSimUI() {
+      const d = DIODES[state.diodeId];
+      const ith = getIth(d, state.temp);
+      const pwr = getPower(d, state.current, state.temp);
+      const peakL = state.current > 0 ? getPeakLambda(d, state.current, state.temp) : null;
+
+      document.getElementById('lbl-current').textContent = state.current.toFixed(1) + ' mA';
+      document.getElementById('lbl-temp').innerHTML = state.temp.toFixed(0) + ' &deg;C';
+      document.getElementById('bench-diode-note').textContent = d.name;
+      document.getElementById('osa-tag').textContent = d.type === 'DFB' ? 'DFB Single-Mode' : 'Fabry-Pérot Multi-Mode';
+
+      // SVG Bench Readouts
+      document.getElementById('svg-curr').textContent = state.current.toFixed(1) + ' mA';
+      document.getElementById('svg-temp').innerHTML = 'TEC: ' + state.temp.toFixed(0) + '&deg;C';
+      document.getElementById('svg-pwr').textContent = pwr.toFixed(2) + ' mW';
+
+      // 4 Readout Tiles
+      document.getElementById('tile-current').textContent = state.current.toFixed(1) + ' mA';
+      document.getElementById('tile-power').textContent = pwr.toFixed(2) + ' mW';
+      document.getElementById('tile-lambda').textContent = peakL ? peakL.toFixed(2) + ' nm' : '--- nm';
+      document.getElementById('tile-ith').innerHTML = 'I<sub>th</sub> = ' + ith.toFixed(1) + ' mA';
+
+      const regEl = document.getElementById('tile-regime');
+      const cone = document.getElementById('svg-led-cone');
+      const beam = document.getElementById('svg-laser-beam');
+      const pdDot = document.getElementById('svg-pd-dot');
+
+      cone.setAttribute('fill', d.color);
+      beam.setAttribute('stroke', d.color);
+
+      if (state.current <= 0) {
+        regEl.textContent = 'Off / Zero Bias';
+        regEl.style.color = '#64748b';
+        cone.setAttribute('opacity', '0');
+        beam.setAttribute('opacity', '0');
+        pdDot.setAttribute('fill', '#0f172a');
+      } else if (state.current < ith) {
+        regEl.textContent = 'Spontaneous (LED)';
+        regEl.style.color = '#b45309';
+        const op = Math.min(0.28, 0.06 + 0.22 * (state.current / ith));
+        cone.setAttribute('opacity', op.toFixed(2));
+        beam.setAttribute('opacity', '0');
+        pdDot.setAttribute('fill', d.color);
+      } else {
+        regEl.textContent = 'Stimulated (Lasing)';
+        regEl.style.color = '#15803d';
+        const op = Math.min(1, 0.5 + pwr / 30);
+        const w = Math.min(5, 2.5 + pwr / 20);
+        cone.setAttribute('opacity', '0');
+        beam.setAttribute('opacity', op.toFixed(2));
+        beam.setAttribute('stroke-width', w.toFixed(1));
+        pdDot.setAttribute('fill', d.color);
+      }
+    }
+
+    // 5. HIGH-DPI HTML5 CANVAS GRAPHS
+    function prepCanvas(canvas) {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return null;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w: rect.width, h: rect.height };
+    }
+
+    function drawGraphs() {
+      drawLIGraph();
+      drawOSAGraph();
+    }
+
+    function drawLIGraph() {
+      const c = document.getElementById('li-canvas');
+      if (!c) return;
+      const p = prepCanvas(c);
+      if (!p) return;
+      const { ctx, w, h } = p;
+      const d = DIODES[state.diodeId];
+      const pad = { top: 18, right: 18, bottom: 38, left: 48 };
+      const pw = w - pad.left - pad.right;
+      const ph = h - pad.top - pad.bottom;
+      const maxI = 100, maxP = 50;
+
+      const xOf = i => pad.left + (i / maxI) * pw;
+      const yOf = val => pad.top + ph - (Math.min(val, maxP) / maxP) * ph;
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid
+      ctx.strokeStyle = '#f1f5f9';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 100; i += 20) {
+        ctx.beginPath(); ctx.moveTo(xOf(i), pad.top); ctx.lineTo(xOf(i), pad.top + ph); ctx.stroke();
+      }
+      for (let v = 0; v <= 50; v += 10) {
+        ctx.beginPath(); ctx.moveTo(pad.left, yOf(v)); ctx.lineTo(pad.left + pw, yOf(v)); ctx.stroke();
+      }
+
+      // Axes
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + ph);
+      ctx.lineTo(pad.left + pw, pad.top + ph);
+      ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = '#475569';
+      ctx.font = '11px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      for (let i = 0; i <= 100; i += 20) ctx.fillText(i, xOf(i), pad.top + ph + 15);
+      ctx.font = '600 11.5px Segoe UI, sans-serif';
+      ctx.fillText('Drive Current I (mA)', pad.left + pw / 2, h - 6);
+
+      ctx.textAlign = 'right';
+      ctx.font = '11px Segoe UI, sans-serif';
+      for (let v = 0; v <= 50; v += 10) ctx.fillText(v, pad.left - 7, yOf(v) + 4);
+      ctx.save();
+      ctx.translate(14, pad.top + ph / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.font = '600 11.5px Segoe UI, sans-serif';
+      ctx.fillText('Optical Power P (mW)', 0, 0);
+      ctx.restore();
+
+      // Full L-I Curve
+      ctx.strokeStyle = '#2288c9';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const y = yOf(getPower(d, i, state.temp));
+        if (i === 0) ctx.moveTo(xOf(i), y);
+        else ctx.lineTo(xOf(i), y);
+      }
+      ctx.stroke();
+
+      // Threshold Marker
+      const ith = getIth(d, state.temp);
+      if (ith <= maxI) {
+        ctx.strokeStyle = '#ff6600';
+        ctx.lineWidth = 1.3;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(xOf(ith), pad.top);
+        ctx.lineTo(xOf(ith), pad.top + ph);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#ff6600';
+        ctx.font = '600 11px monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('Ith=' + ith.toFixed(1) + 'mA', Math.min(xOf(ith) + 4, pad.left + pw - 74), pad.top + 14);
+      }
+
+      // Recorded Points
+      const pts = state.readings.filter(r => r.diodeId === state.diodeId && r.temp === state.temp);
+      pts.forEach(pt => {
+        ctx.fillStyle = '#0f766e';
+        ctx.beginPath();
+        ctx.arc(xOf(pt.current), yOf(pt.power), 4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Live Operating Dot
+      const curP = getPower(d, state.current, state.temp);
+      ctx.fillStyle = d.color;
+      ctx.beginPath();
+      ctx.arc(xOf(state.current), yOf(curP), 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+    }
+
+    function drawOSAGraph() {
+      const c = document.getElementById('osa-canvas');
+      if (!c) return;
+      const p = prepCanvas(c);
+      if (!p) return;
+      const { ctx, w, h } = p;
+      const d = DIODES[state.diodeId];
+      const pad = { top: 18, right: 16, bottom: 38, left: 46 };
+      const pw = w - pad.left - pad.right;
+      const ph = h - pad.top - pad.bottom;
+
+      const minL = d.lambda0 - 15;
+      const maxL = d.lambda0 + 25;
+      const xOf = l => pad.left + ((l - minL) / (maxL - minL)) * pw;
+      const yOf = norm => pad.top + ph - norm * ph;
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid
+      ctx.strokeStyle = '#f1f5f9';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const x = pad.left + (i / 4) * pw;
+        ctx.beginPath(); ctx.moveTo(x, pad.top); ctx.lineTo(x, pad.top + ph); ctx.stroke();
+      }
+      for (let j = 0; j <= 4; j++) {
+        const y = pad.top + (j / 4) * ph;
+        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(pad.left + pw, y); ctx.stroke();
+      }
+
+      // Axes
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(pad.left, pad.top);
+      ctx.lineTo(pad.left, pad.top + ph);
+      ctx.lineTo(pad.left + pw, pad.top + ph);
+      ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = '#475569';
+      ctx.font = '11px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      for (let i = 0; i <= 4; i++) {
+        const lv = minL + (i / 4) * (maxL - minL);
+        ctx.fillText(lv.toFixed(0), pad.left + (i / 4) * pw, pad.top + ph + 15);
+      }
+      ctx.font = '600 11.5px Segoe UI, sans-serif';
+      ctx.fillText('Wavelength \u03BB (nm)', pad.left + pw / 2, h - 6);
+
+      ctx.textAlign = 'right';
+      ctx.font = '11px Segoe UI, sans-serif';
+      ['0.0', '0.25', '0.5', '0.75', '1.0'].forEach((lbl, idx) => {
+        ctx.fillText(lbl, pad.left - 6, yOf(idx * 0.25) + 4);
+      });
+      ctx.save();
+      ctx.translate(13, pad.top + ph / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'center';
+      ctx.font = '600 11.5px Segoe UI, sans-serif';
+      ctx.fillText('Norm. Intensity', 0, 0);
+      ctx.restore();
+
+      if (state.current <= 0) return;
+
+      const ith = getIth(d, state.temp);
+      const ratio = state.current / ith;
+      const peakL = getPeakLambda(d, state.current, state.temp);
+      const samples = 320;
+      const pts = [];
+      let maxVal = 0.001;
+
+      for (let s = 0; s <= samples; s++) {
+        const l = minL + (s / samples) * (maxL - minL);
+        const dl = l - peakL;
+        const sigmaSpont = d.spontFwhm / 2.355;
+        const spont = Math.exp(-0.5 * Math.pow(dl / sigmaSpont, 2));
+
+        let stim = 0;
+        if (ratio > 0.78) {
+          const weight = Math.pow(Math.max(0, ratio - 0.78) / 0.35, 2.2) * 18;
+          if (d.type === 'DFB') {
+            stim = weight * Math.exp(-0.5 * Math.pow(dl / 0.14, 2));
+          } else {
+            const env = Math.exp(-0.5 * Math.pow(dl / 1.5, 2));
+            const finesse = ratio >= 1 ? 26 : 6;
+            const comb = 1 / (1 + finesse * Math.pow(Math.sin(Math.PI * dl / d.modeSpacing), 2));
+            stim = weight * env * comb;
+          }
+        }
+        const val = spont * (ratio >= 1 ? 0.1 : 1.0) + stim;
+        if (val > maxVal) maxVal = val;
+        pts.push({ l, val });
+      }
+
+      ctx.strokeStyle = d.color;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      pts.forEach((pt, idx) => {
+        const x = xOf(pt.l);
+        const y = yOf(pt.val / maxVal);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+
+    // 6. OBSERVATION TABLE, AUTO SWEEP, CSV & LINEAR REGRESSION
+    function recordReading() {
+      const d = DIODES[state.diodeId];
+      const ith = getIth(d, state.temp);
+      const power = getPower(d, state.current, state.temp);
+      const peakL = state.current > 0 ? getPeakLambda(d, state.current, state.temp) : 0;
+      const regime = state.current <= 0 ? 'Off' : (state.current < ith ? 'Spontaneous' : 'Lasing');
+
+      state.readings.push({
+        diodeId: d.id,
+        diodeName: d.name,
+        temp: state.temp,
+        current: state.current,
+        power,
+        peakL,
+        regime
+      });
+
+      renderTable();
+      drawGraphs();
+      updateRegression();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('obs-tbody');
+      if (state.readings.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#94a3b8; padding:18px;">No readings recorded yet. Adjust Drive Current and click <strong>Record Reading</strong> or <strong>Auto Sweep</strong>.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.readings.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${r.diodeName}</td>
+          <td>${r.temp.toFixed(0)}</td>
+          <td><strong>${r.current.toFixed(1)}</strong></td>
+          <td><strong>${r.power.toFixed(2)}</strong></td>
+          <td>${r.peakL ? r.peakL.toFixed(2) : '---'}</td>
+          <td><span class="badge-regime ${r.regime === 'Lasing' ? 'badge-lasing' : 'badge-led'}">${r.regime}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function updateRegression() {
+      const pts = state.readings.filter(r => r.diodeId === state.diodeId && r.temp === state.temp && r.regime === 'Lasing');
+      if (pts.length < 3) {
+        document.getElementById('est-ith').textContent = '-- mA';
+        document.getElementById('est-slope').textContent = '-- mW/mA';
+        document.getElementById('est-note').textContent = '(Record 3+ lasing points for active diode & temp)';
+        return;
+      }
+      const n = pts.length;
+      let sI = 0, sP = 0, sII = 0, sIP = 0;
+      pts.forEach(p => { sI += p.current; sP += p.power; sII += p.current * p.current; sIP += p.current * p.power; });
+      const denom = n * sII - sI * sI;
+      if (Math.abs(denom) < 1e-6) return;
+
+      const m = (n * sIP - sI * sP) / denom;
+      const b = (sP - m * sI) / n;
+      const estIth = -b / m;
+
+      document.getElementById('est-ith').textContent = estIth.toFixed(2) + ' mA';
+      document.getElementById('est-slope').textContent = m.toFixed(3) + ' mW/mA';
+      document.getElementById('est-note').textContent = '(Computed from ' + n + ' lasing points)';
+    }
+
+    function toggleAutoSweep() {
+      if (state.sweepTimer) {
+        stopAutoSweep();
+        return;
+      }
+      document.getElementById('sweep-btn').textContent = 'Stop Sweep';
+      let cur = 0;
+      state.sweepTimer = setInterval(() => {
+        onCurrentChange(cur);
+        recordReading();
+        cur += 10;
+        if (cur > 100) {
+          stopAutoSweep();
+          showToast('Auto Sweep (0–100 mA) completed.');
+        }
+      }, 200);
+    }
+
+    function stopAutoSweep() {
+      if (state.sweepTimer) {
+        clearInterval(state.sweepTimer);
+        state.sweepTimer = null;
+        document.getElementById('sweep-btn').textContent = 'Auto Sweep';
+      }
+    }
+
+    function resetSimulation() {
+      stopAutoSweep();
+      state.readings = [];
+      state.current = 0;
+      state.temp = 25;
+      document.getElementById('current-slider').value = 0;
+      document.getElementById('temp-slider').value = 25;
+      renderTable();
+      updateSimUI();
+      drawGraphs();
+      updateRegression();
+      showToast('Simulation reset.');
+    }
+
+    function exportCSV() {
+      if (state.readings.length === 0) {
+        showToast('No readings to export.');
+        return;
+      }
+      const header = 'S.No,Diode,Temp(C),Current(mA),Power(mW),Peak_Wavelength(nm),Regime';
+      const rows = state.readings.map((r, i) => [
+        i + 1, '"' + r.diodeName + '"', r.temp, r.current.toFixed(1), r.power.toFixed(2), r.peakL.toFixed(2), r.regime
+      ].join(','));
+      const blob = new Blob([[header].concat(rows).join('\n')], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'laser_diode_LI_observations.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // 7. PRETEST & POSTTEST QUIZZES
+    const QUIZZES = {
+      pretest: [
+        { q: '1. Below the threshold current (I < Ith), a laser diode behaves primarily as:', opts: ['A single-mode laser', 'An incoherent LED', 'A photodetector', 'An optical isolator'], ans: 1, exp: 'Spontaneous emission dominates below threshold, producing broad incoherent light like an LED.' },
+        { q: '2. Lasing begins at threshold current (Ith) when:', opts: ['Optical gain overcomes total cavity and mirror losses', 'Temperature reaches 0°C', 'Forward voltage drops to zero', 'Spontaneous emission stops completely'], ans: 0, exp: 'Population inversion must be high enough for stimulated emission gain to balance cavity losses.' },
+        { q: '3. Slope efficiency (ηs = dP/dI) is commonly expressed in:', opts: ['nm/°C', 'mW/mA', 'dB/km', 'V/mA'], ans: 1, exp: 'Slope efficiency measures optical power increase (mW) per unit drive current (mA) above Ith.' },
+        { q: '4. As drive current crosses above threshold, the optical spectral linewidth:', opts: ['Broadens significantly', 'Narrows dramatically', 'Remains unchanged', 'Disappears'], ans: 1, exp: 'Resonant stimulated emission narrows the spectrum from ~25 nm down to narrow modal peaks.' },
+        { q: '5. Increasing the junction temperature causes the threshold current (Ith) to:', opts: ['Decrease linearly', 'Increase exponentially', 'Remain constant', 'Drop to zero'], ans: 1, exp: 'Threshold current follows Ith(T) = Ith0 * exp((T - T0) / T0_char).' }
+      ],
+      posttest: [
+        { q: '1. If a laser diode emits 6 mW at 40 mA and 18 mW at 60 mA (above Ith), its slope efficiency is:', opts: ['0.30 mW/mA', '0.60 mW/mA', '0.90 mW/mA', '1.20 mW/mA'], ans: 1, exp: 'ηs = (18 - 6) mW / (60 - 40) mA = 12 / 20 = 0.60 mW/mA.' },
+        { q: '2. Raising the junction temperature of a semiconductor laser diode causes its peak wavelength to:', opts: ['Blueshift (shorter λ)', 'Redshift (longer λ)', 'Stay fixed', 'Oscillate randomly'], ans: 1, exp: 'Bandgap shrinkage and refractive index increase with temperature cause a thermal redshift.' },
+        { q: '3. Which laser diode structure emits a single narrow longitudinal mode with high SMSR?', opts: ['Distributed Feedback (DFB) Laser', 'Standard LED', 'Broad-area Fabry-Pérot Laser', 'PIN Diode'], ans: 0, exp: 'A DFB laser uses an internal Bragg grating to select a single longitudinal mode.' },
+        { q: '4. The Fabry-Pérot longitudinal mode spacing Δλ is given by:', opts: ['λ0² / (2 ng L)', '2 ng L / λ0', 'λ0 / (ng L)', 'ng L / λ0²'], ans: 0, exp: 'Adjacent cavity modes are separated by Δλ = λ0² / (2 ng L).' },
+        { q: '5. On an L–I curve, the x-intercept of the extrapolated linear lasing region gives the:', opts: ['Peak wavelength', 'Threshold current (Ith)', 'Series resistance', 'Characteristic temperature'], ans: 1, exp: 'Extrapolating the linear stimulated emission line back to P = 0 yields Ith.' }
+      ]
+    };
+
+    function renderQuiz(type) {
+      const box = document.getElementById(type + '-container');
+      box.innerHTML = QUIZZES[type].map((item, qi) => `
+        <div class="quiz-card">
+          <div class="quiz-q">${item.q}</div>
+          ${item.opts.map((opt, oi) => `
+            <label class="quiz-opt">
+              <input type="radio" name="${type}-q${qi}" value="${oi}" />
+              <span>${opt}</span>
+            </label>
+          `).join('')}
+          <div id="${type}-exp-${qi}" class="quiz-exp"></div>
+        </div>
+      `).join('');
+    }
+
+    function gradeQuiz(type) {
+      let score = 0;
+      QUIZZES[type].forEach((item, qi) => {
+        const sel = document.querySelector(`input[name="${type}-q${qi}"]:checked`);
+        const exp = document.getElementById(`${type}-exp-${qi}`);
+        exp.className = 'quiz-exp';
+        if (sel && parseInt(sel.value, 10) === item.ans) {
+          score++;
+          exp.classList.add('correct');
+          exp.innerHTML = '<strong>Correct.</strong> ' + item.exp;
+        } else {
+          exp.classList.add('wrong');
+          exp.innerHTML = '<strong>Incorrect.</strong> Correct answer: <em>' + item.opts[item.ans] + '</em>. ' + item.exp;
+        }
+      });
+      document.getElementById(type + '-score').textContent = 'Score: ' + score + ' / ' + QUIZZES[type].length;
+    }
+
+    function resetQuiz(type) {
+      document.getElementById(type + '-score').textContent = '';
+      renderQuiz(type);
+    }
+
+    function submitFeedback(e) {
+      e.preventDefault();
+      document.getElementById('fb-confirm').style.display = 'block';
+      document.getElementById('feedback-form').reset();
+      showToast('Feedback submitted.');
+    }
+
+    // 8. INIT & RESIZE
+    window.addEventListener('resize', () => {
+      if (state.activeTab === 'simulation') drawGraphs();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuiz('pretest');
+      renderQuiz('posttest');
+      updateSimUI();
+    });
+  </script>
 </body>
 </html>
