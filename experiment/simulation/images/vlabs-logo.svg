@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 66" width="210" height="66" role="img" aria-label="Virtual Labs Logo">
+  <!-- Flask & Laptop Icon inspired by Virtual Labs MoE branding -->
+  <g transform="translate(6, 4)">
+    <!-- Monitor / Lab frame -->
+    <rect x="2" y="8" width="52" height="36" rx="4" fill="#ffffff" stroke="#1b75bc" stroke-width="2.6"/>
+    <rect x="0" y="44" width="56" height="5" rx="2.5" fill="#1b75bc"/>
+    <!-- Flask body -->
+    <path d="M23 4 L33 4 L33 14 L43 34 C44.5 37 42.5 40 39 40 L17 40 C13.5 40 11.5 37 13 34 L23 14 Z" fill="#8dc63f" stroke="#2e7d32" stroke-width="1.8"/>
+    <path d="M21 4 L35 4" stroke="#2e7d32" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Bubbles -->
+    <circle cx="25" cy="27" r="2.2" fill="#ffffff" opacity="0.9"/>
+    <circle cx="31" cy="31" r="2.8" fill="#ffffff" opacity="0.85"/>
+    <circle cx="28" cy="20" r="1.5" fill="#ffffff" opacity="0.9"/>
+  </g>
+  <!-- Text -->
+  <text x="72" y="29" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b75bc">Virtual</text>
+  <text x="72" y="51" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#689f38">Labs</text>
+  <text x="12" y="63" font-family="Segoe UI, Arial, sans-serif" font-size="8.2" fill="#666666">An MoE Govt of India Initiative</text>
+</svg>

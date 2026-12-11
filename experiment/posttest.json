@@ -1,0 +1,141 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "A laser diode has a threshold current Ith = 25 mA and emits 18 mW of optical power at an injection current of 65 mA. What is its slope efficiency?",
+      "answers": {
+        "a": "0.28 mW/mA",
+        "b": "0.45 mW/mA",
+        "c": "0.72 mW/mA",
+        "d": "1.25 mW/mA"
+      },
+      "explanations": {
+        "a": "0.28 mW/mA would result from dividing 18 mW by 65 mA without subtracting Ith.",
+        "b": "Correct! Slope efficiency eta_d = Delta P / Delta I = 18 mW / (65 mA - 25 mA) = 18 / 40 = 0.45 mW/mA.",
+        "c": "0.72 mW/mA results from dividing 18 mW by 25 mA, which is incorrect.",
+        "d": "Check the formula: eta_d = (P2 - P1) / (I2 - I1) above threshold."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "How does the optical emission spectrum (measured on an OSA) change when the injection current crosses from below threshold (I < Ith) to well above threshold (I > Ith)?",
+      "answers": {
+        "a": "The spectral width (FWHM) broadens and peak power decreases",
+        "b": "The spectral width (FWHM) narrows dramatically and sharp longitudinal lasing modes dominate",
+        "c": "The spectrum remains completely unchanged in shape and width",
+        "d": "All optical emission stops completely above threshold"
+      },
+      "explanations": {
+        "a": "The opposite occurs: stimulated emission concentrates optical energy into narrow resonant modes.",
+        "b": "Correct! Crossing threshold causes dramatic spectral narrowing (FWHM drops from ~20-35 nm to ~0.2-1.5 nm) and a sharp rise in peak modal power.",
+        "c": "Spontaneous and stimulated emission have very different spectral widths.",
+        "d": "Optical power increases steeply above threshold."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What happens to the threshold current (Ith) and peak wavelength (lambda_p) of a semiconductor laser diode when its case temperature increases from 25 C to 45 C?",
+      "answers": {
+        "a": "Ith decreases and lambda_p shifts to a shorter wavelength (blue-shift)",
+        "b": "Ith increases exponentially and lambda_p shifts to a longer wavelength (red-shift)",
+        "c": "Ith increases while lambda_p stays strictly constant",
+        "d": "Both Ith and lambda_p remain unaffected by temperature"
+      },
+      "explanations": {
+        "a": "Higher temperature increases carrier leakage and narrows the semiconductor bandgap, causing the opposite effect.",
+        "b": "Correct! Threshold current rises exponentially as Ith(T) = Ith(T_ref) * exp((T - T_ref)/T0), and bandgap shrinkage plus refractive index change cause a wavelength red-shift.",
+        "c": "Peak wavelength shifts at ~0.15 to 0.45 nm/C due to thermal bandgap narrowing.",
+        "d": "Semiconductor laser diodes are strongly temperature-dependent, which is why TEC stabilization is used."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What physical effect causes the L-I curve of a laser diode to bend downward (deviate from linearity) at very high injection currents?",
+      "answers": {
+        "a": "Reverse breakdown of the p-n junction",
+        "b": "Junction self-heating causing thermal rollover",
+        "c": "Complete depletion of the optical fiber core",
+        "d": "Decrease in the ambient room temperature"
+      },
+      "explanations": {
+        "a": "The laser diode is forward-biased during normal L-I operation.",
+        "b": "Correct! High drive current produces ohmic and non-radiative heat inside the active region, raising junction temperature, increasing Ith, and reducing slope efficiency (thermal rollover).",
+        "c": "Optical fiber attenuation does not cause L-I thermal rollover.",
+        "d": "Lower ambient temperature would actually improve efficiency rather than cause rollover."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which parameter quantifies the thermal stability of a laser diode's threshold current in the relation Ith(T) = Ith(T_ref) * exp((T - T_ref) / T0)?",
+      "answers": {
+        "a": "Slope efficiency (eta_d)",
+        "b": "Characteristic temperature (T0)",
+        "c": "Free Spectral Range (FSR)",
+        "d": "Side-Mode Suppression Ratio (SMSR)"
+      },
+      "explanations": {
+        "a": "Slope efficiency describes optical power per unit current above threshold.",
+        "b": "Correct! Characteristic temperature T0 (in Kelvin) measures how sensitive Ith is to temperature; a higher T0 means better thermal stability.",
+        "c": "Free Spectral Range is the wavelength spacing between adjacent Fabry-Perot modes.",
+        "d": "SMSR measures spectral purity between the main mode and the strongest side mode."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "How is the Side-Mode Suppression Ratio (SMSR) defined on an Optical Spectrum Analyzer (OSA) trace?",
+      "answers": {
+        "a": "The wavelength difference between the main peak and 0 nm",
+        "b": "The ratio (in dB) of the main lasing mode power to the strongest adjacent side mode power",
+        "c": "The ratio of threshold current to maximum drive current",
+        "d": "The slope of the L-I curve below threshold"
+      },
+      "explanations": {
+        "a": "Wavelength separation between adjacent modes is the Free Spectral Range (Delta lambda), not SMSR.",
+        "b": "Correct! SMSR = 10 log10(P_main / P_side) in dB, indicating how cleanly a single longitudinal mode dominates over competing cavity modes.",
+        "c": "SMSR is an optical spectral ratio, not an electrical current ratio.",
+        "d": "The L-I slope below threshold reflects spontaneous emission efficiency."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "For a laser diode emitting at 1550 nm (photon energy ~ 0.80 eV) with a slope efficiency of 0.32 mW/mA, what is its approximate external differential quantum efficiency (eta_ext)?",
+      "answers": {
+        "a": "10%",
+        "b": "25%",
+        "c": "40%",
+        "d": "80%"
+      },
+      "explanations": {
+        "a": "Check eta_ext = (q * lambda / (h * c)) * eta_d = eta_d / (0.80 eV/photon).",
+        "b": "0.32 / 0.80 = 0.40, not 0.25.",
+        "c": "Correct! Since h*c / (q*lambda) = 1.24 / 1.55 = 0.80 V, eta_ext = 0.32 / 0.80 = 0.40, or 40%.",
+        "d": "80% would require a slope efficiency of 0.64 mW/mA at 1550 nm."
+      },
+      "correctAnswer": "c",
+      "difficulty": "advanced"
+    },
+    {
+      "question": "In a Fabry-Perot laser diode cavity of length L and group refractive index n_g, how does the longitudinal mode spacing (Delta lambda = lambda_0^2 / (2 * n_g * L)) change if the cavity length L is doubled?",
+      "answers": {
+        "a": "It doubles",
+        "b": "It is cut in half",
+        "c": "It increases by a factor of four",
+        "d": "It remains unchanged"
+      },
+      "explanations": {
+        "a": "Mode spacing is inversely proportional to cavity length L, not directly proportional.",
+        "b": "Correct! Because Delta lambda is proportional to 1/L, doubling the cavity length halves the wavelength spacing between adjacent longitudinal modes.",
+        "c": "Delta lambda varies as 1/L, not L^2.",
+        "d": "Cavity length directly sets the standing-wave resonant condition m * lambda = 2 * n_g * L."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    }
+  ]
+}

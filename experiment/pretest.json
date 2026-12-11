@@ -1,0 +1,141 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "Which fundamental optical process dominates the light output of a semiconductor laser diode above its threshold current?",
+      "answers": {
+        "a": "Spontaneous emission",
+        "b": "Stimulated emission",
+        "c": "Photoelectric absorption",
+        "d": "Rayleigh scattering"
+      },
+      "explanations": {
+        "a": "Spontaneous emission dominates below threshold (LED regime) and produces incoherent light.",
+        "b": "Correct! Above threshold, population inversion enables stimulated emission to overcome cavity losses, producing coherent laser light.",
+        "c": "Photoelectric absorption removes photons rather than amplifying them.",
+        "d": "Rayleigh scattering is an elastic scattering loss mechanism, not an emission process."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Before the injection current reaches the threshold current (I < Ith), a laser diode behaves primarily like which optoelectronic device?",
+      "answers": {
+        "a": "A Light-Emitting Diode (LED)",
+        "b": "A PIN Photodiode",
+        "c": "A Zener Diode",
+        "d": "A Solar Cell"
+      },
+      "explanations": {
+        "a": "Correct! Below threshold, optical gain is insufficient for lasing, so the device emits weak, incoherent, broad-spectrum light just like an LED.",
+        "b": "A PIN photodiode detects light rather than emitting it.",
+        "c": "A Zener diode is used for reverse-breakdown voltage regulation.",
+        "d": "A solar cell converts incident light into electrical power."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Why are direct-bandgap semiconductors (such as GaAs, AlGaInP, or InGaAsP) required to fabricate laser diodes rather than silicon?",
+      "answers": {
+        "a": "They have lower electrical conductivity than silicon",
+        "b": "They allow efficient radiative recombination without requiring a phonon to conserve momentum",
+        "c": "They cannot be cleaved to form optical mirrors",
+        "d": "They only operate at cryogenic temperatures"
+      },
+      "explanations": {
+        "a": "Electrical conductivity is not the reason direct-bandgap materials are chosen for lasing.",
+        "b": "Correct! In direct-bandgap semiconductors, the conduction band minimum and valence band maximum align in k-space, enabling efficient radiative recombination.",
+        "c": "In fact, direct-bandgap III-V crystals cleave cleanly along crystal planes to form Fabry-Perot facets.",
+        "d": "Modern III-V laser diodes operate reliably at room temperature."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the primary purpose of the Fabry-Perot resonant cavity formed by the cleaved facets of a laser diode?",
+      "answers": {
+        "a": "To block all forward current flow",
+        "b": "To provide optical feedback and select discrete longitudinal resonant wavelengths",
+        "c": "To cool the p-n junction via convection",
+        "d": "To convert AC power into DC current"
+      },
+      "explanations": {
+        "a": "The facets do not block forward current; electrical contacts supply bias current.",
+        "b": "Correct! Partially reflecting cleaved facets trap photons inside the active region, providing optical feedback for amplification and longitudinal mode selection.",
+        "c": "A Thermoelectric Cooler (TEC) handles temperature stabilization, not the optical facets.",
+        "d": "Power conversion is handled by the external DC power supply."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Why must a laser diode always be driven by a constant-current source rather than a simple constant-voltage source?",
+      "answers": {
+        "a": "Because a tiny change in forward voltage causes an exponential surge in current that can destroy the diode facets",
+        "b": "Because laser diodes have infinite series resistance",
+        "c": "Because constant-voltage sources cannot supply DC power",
+        "d": "Because laser diodes only operate under reverse bias"
+      },
+      "explanations": {
+        "a": "Correct! Due to the exponential I-V diode equation and thermal runaway, slight voltage fluctuations can cause catastrophic optical damage (COD) to the facets.",
+        "b": "Forward-biased laser diodes have very low dynamic series resistance (a few ohms).",
+        "c": "Constant-voltage supplies do provide DC power, but they are unsafe for driving laser diodes directly.",
+        "d": "Laser diodes must be forward-biased to inject carriers into the active region."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What is the function of the Thermoelectric Cooler (TEC) and thermistor inside a laser diode mount?",
+      "answers": {
+        "a": "To increase the optical beam divergence",
+        "b": "To maintain a constant laser junction/case temperature for stable threshold current and emission wavelength",
+        "c": "To measure the optical output power directly",
+        "d": "To reverse-bias the laser diode"
+      },
+      "explanations": {
+        "a": "Beam divergence is governed by the waveguide geometry, not the TEC.",
+        "b": "Correct! A Peltier TEC controlled via thermistor feedback stabilizes temperature, preventing thermal drift in Ith and peak wavelength.",
+        "c": "Optical output power is measured using an Optical Power Meter or monitor photodiode.",
+        "d": "The TEC operates on a separate thermal control loop and does not bias the laser junction."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which instrument is used to measure the optical power distribution across wavelength (spectral profile) of a laser diode?",
+      "answers": {
+        "a": "Digital Multimeter (DMM)",
+        "b": "Optical Spectrum Analyzer (OSA)",
+        "c": "Function Generator",
+        "d": "LCR Meter"
+      },
+      "explanations": {
+        "a": "A DMM measures electrical voltage, current, and resistance.",
+        "b": "Correct! An Optical Spectrum Analyzer (OSA) resolves optical power as a function of wavelength, showing longitudinal modes, FWHM, and SMSR.",
+        "c": "A function generator produces electrical test waveforms.",
+        "d": "An LCR meter measures inductance, capacitance, and resistance."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which laboratory safety precaution is mandatory before enabling optical output from a laser diode?",
+      "answers": {
+        "a": "Viewing the fiber end-face directly with the naked eye to check alignment",
+        "b": "Verifying electrical polarity, engaging the safety interlock key, and wearing wavelength-appropriate laser safety goggles",
+        "c": "Setting the injection current to maximum before turning on power",
+        "d": "Disconnecting the optical fiber while the laser is at full power"
+      },
+      "explanations": {
+        "a": "Never look directly into a laser aperture or fiber end-face, especially for invisible infrared wavelengths (1310 nm / 1550 nm).",
+        "b": "Correct! Proper wiring verification, safety interlocks, and rated laser safety eyewear protect both the operator and the laser diode.",
+        "c": "Current should always start at 0 mA and be ramped up gradually.",
+        "d": "Optical connections should always be secured before enabling the laser."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    }
+  ]
+}

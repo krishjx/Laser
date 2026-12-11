@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Labs — Characterization of Laser Diode Light-Current (L-I) and Spectral Profiles</title>
+  <link rel="stylesheet" href="./css/main.css" />
+</head>
+<body>
+  <!-- ==================== Virtual Labs Top Header ==================== -->
+  <header class="vl-header">
+    <div class="vl-header-left">
+      <button class="vl-menu-btn" id="btnToggleSidebar" title="Toggle Navigation Menu" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="#simulation" class="vl-logo" onclick="return false;">
+        <img src="./images/vlabs-logo.svg" alt="Virtual Labs — An MoE Govt of India Initiative" />
+      </a>
+    </div>
+    <div class="vl-header-right">
+      <div class="vl-stars" title="Rate this experiment">
+        <span class="vl-star">★</span>
+        <span class="vl-star">★</span>
+        <span class="vl-star">★</span>
+        <span class="vl-star">★</span>
+        <span class="vl-star empty">★</span>
+      </div>
+      <button class="vl-pill-btn" id="btnRateMe">Rate Me</button>
+      <button class="vl-pill-btn" id="btnReportBug">Report a Bug</button>
+    </div>
+  </header>
+
+  <!-- ==================== Breadcrumb ==================== -->
+  <nav class="vl-breadcrumb" aria-label="Breadcrumb">
+    <a href="#" onclick="return false;">Electrical Engineering</a>
+    <span class="sep">&gt;</span>
+    <a href="#" onclick="return false;">Optical Communication</a>
+    <span class="sep">&gt;</span>
+    <a href="#" onclick="return false;">Experiments</a>
+  </nav>
+
+  <!-- ==================== Main Virtual Labs Shell ==================== -->
+  <div class="vl-shell">
+    <aside class="vl-sidebar" id="vlSidebar">
+      <ul class="vl-nav-list">
+        <li class="vl-nav-item"><button data-section="aim">Aim</button></li>
+        <li class="vl-nav-item"><button data-section="theory">Theory</button></li>
+        <li class="vl-nav-item"><button data-section="pretest">Pretest</button></li>
+        <li class="vl-nav-item"><button data-section="procedure">Procedure</button></li>
+        <li class="vl-nav-item"><button data-section="simulation" class="active">Simulation</button></li>
+        <li class="vl-nav-item"><button data-section="posttest">Posttest</button></li>
+        <li class="vl-nav-item"><button data-section="references">References</button></li>
+        <li class="vl-nav-item"><button data-section="feedback">Feedback</button></li>
+      </ul>
+    </aside>
+
+    <main class="vl-main">
+      <h1 class="vl-exp-title">Characterization of Laser Diode Light-Current (L-I) and Spectral Profiles</h1>
+
+      <!-- ==================== 1. AIM ==================== -->
+      <section class="vl-section" id="sec-aim">
+        <div class="vl-doc">
+          <h2>Aim of the Experiment</h2>
+          <p>
+            To characterize a semiconductor Laser Diode by experimentally studying its <strong>Light-Current (L-I) characteristic</strong> and <strong>Optical Spectral Profile</strong> across spontaneous and stimulated emission regimes, and to investigate the effect of operating temperature on lasing performance.
+          </p>
+          <h3>Specific Objectives</h3>
+          <ol>
+            <li><strong>Circuit &amp; Optical Bench Setup:</strong> Properly wire the Laser Diode Current &amp; Thermoelectric Cooler (TEC) Controller, Laser Diode Mount, Optical Power Meter, and Optical Spectrum Analyzer (OSA) while observing electrical polarity and laser safety interlocks.</li>
+            <li><strong>Light-Current (L-I) Characterization:</strong> Measure optical output power (<em>P<sub>opt</sub></em>) as a function of forward injection current (<em>I</em>) to distinguish the spontaneous emission (LED) regime from the stimulated emission (lasing) regime.</li>
+            <li><strong>Device Parameter Extraction:</strong> Determine the <strong>threshold current (<em>I<sub>th</sub></em>)</strong>, <strong>slope efficiency (<em>&eta;<sub>d</sub></em>)</strong>, and <strong>external differential quantum efficiency (<em>&eta;<sub>ext</sub></em>)</strong> from the linear lasing region.</li>
+            <li><strong>Spectral Profiling:</strong> Observe and compare the optical emission spectrum on an OSA below threshold, near threshold, and above threshold—measuring <strong>peak wavelength (<em>&lambda;<sub>p</sub></em>)</strong>, <strong>spectral width (FWHM)</strong>, and <strong>Side-Mode Suppression Ratio (SMSR)</strong>.</li>
+            <li><strong>Thermal Characterization:</strong> Analyze how varying the case temperature (<em>T</em>) shifts <em>I<sub>th</sub></em> and <em>&lambda;<sub>p</sub></em>, and estimate the <strong>characteristic temperature (<em>T<sub>0</sub></em>)</strong>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ==================== 2. THEORY ==================== -->
+      <section class="vl-section" id="sec-theory">
+        <div class="vl-doc">
+          <h2>Introduction</h2>
+          <p>
+            Semiconductor laser diodes are compact, high-efficiency coherent light sources used extensively in optical fiber communication, spectroscopy, and sensing. Laser operation occurs at a heavily doped direct-bandgap <strong>p-n junction</strong> embedded inside a <strong>Fabry-Pérot resonant cavity</strong> formed by cleaved crystal facets.
+          </p>
+          <p>
+            At low injection currents (<strong><em>I &lt; I<sub>th</sub></em></strong>), optical gain is insufficient to overcome cavity losses; the diode acts as a Light-Emitting Diode (LED), emitting weak, incoherent light with a broad spectrum. Once injection current exceeds the <strong>threshold current (<em>I<sub>th</sub></em>)</strong>, population inversion enables stimulated emission to dominate: optical output power increases steeply and linearly with current, while the emission spectrum collapses into narrow coherent longitudinal modes.
+          </p>
+
+          <h2>1. Light-Current (L-I) Characteristic</h2>
+          <div class="vl-formula-box">
+            P<sub>opt</sub> = &eta;<sub>d</sub> (I &minus; I<sub>th</sub>) &nbsp;&nbsp;&nbsp; for I &gt; I<sub>th</sub>
+            &nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;
+            &eta;<sub>d</sub> = &Delta;P<sub>opt</sub> / &Delta;I &nbsp;(mW/mA)
+          </div>
+          <div class="vl-formula-box">
+            &eta;<sub>ext</sub> = (q / h&nu;) &middot; (&Delta;P<sub>opt</sub> / &Delta;I) = (q &lambda; / h c) &middot; &eta;<sub>d</sub>
+          </div>
+
+          <h2>2. Optical Spectral Profile &amp; Fabry-Pérot Modes</h2>
+          <div class="vl-formula-box">
+            &Delta;&lambda; = &lambda;<sub>0</sub><sup>2</sup> / (2 n<sub>g</sub> L)
+            &nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;
+            SMSR (dB) = 10 log<sub>10</sub>(P<sub>main mode</sub> / P<sub>strongest side mode</sub>)
+          </div>
+
+          <h2>3. Temperature Dependence</h2>
+          <div class="vl-formula-box">
+            I<sub>th</sub>(T) = I<sub>th</sub>(T<sub>ref</sub>) &middot; exp[(T &minus; T<sub>ref</sub>) / T<sub>0</sub>]
+          </div>
+          <div class="vl-info-callout">
+            <strong>Lab Tip:</strong> A Thermoelectric Cooler (TEC) with thermistor feedback holds the laser mount at a stable temperature (typically 25&deg;C) so L-I and OSA measurements remain repeatable.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. PRETEST ==================== -->
+      <section class="vl-section" id="sec-pretest">
+        <div class="vl-doc">
+          <h2>Pretest — Prerequisite Knowledge Check</h2>
+          <p>Answer the following multiple-choice questions before starting the laboratory simulation.</p>
+          <div id="pretestContainer"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. PROCEDURE ==================== -->
+      <section class="vl-section" id="sec-procedure">
+        <div class="vl-doc">
+          <h2>Step-by-Step Laboratory Procedure</h2>
+          <p>The interactive simulation walks you through these six physical lab steps one stage at a time:</p>
+          <h3>Step 1: Circuit &amp; Optical Bench Wiring</h3>
+          <ol>
+            <li>Hover over each benchtop instrument to inspect its role and terminals.</li>
+            <li>Follow the live hint to connect all 5 electrical and optical fiber cables: <strong>LD (+) → Anode (+)</strong>, <strong>LD (&minus;) → Cathode (&minus;)</strong>, <strong>TEC → TEC In</strong>, <strong>Opt Out → OPM In</strong>, and <strong>Tap Out → OSA In</strong>.</li>
+            <li>Click <strong>Verify Connections</strong>, then click <strong>Proceed to Step 2</strong>.</li>
+          </ol>
+          <h3>Step 2: Safety Interlock, Power-On &amp; TEC Stabilization</h3>
+          <ol>
+            <li>Turn ON the <strong>Laser Safety Interlock Key</strong>, switch <strong>MAIN POWER</strong> ON, and enable <strong>TEC Control</strong>.</li>
+            <li>Select the Laser Diode under test (650 nm, 1310 nm, or 1550 nm), then click <strong>Proceed to Step 3</strong>.</li>
+          </ol>
+          <h3>Step 3: Laser Enable &amp; Light-Current (L-I) Measurement</h3>
+          <ol>
+            <li>Click <strong>LASER: ENABLE</strong>, ramp Injection Current (0–100 mA), and record at least 5 readings spanning below and above threshold (or click <strong>Auto-Sweep L-I</strong>).</li>
+            <li>Observe the live L-I plot and threshold tangent line, then click <strong>Proceed to Step 4</strong>.</li>
+          </ol>
+          <h3>Step 4: Spectral Profile Characterization (OSA Analysis)</h3>
+          <ol>
+            <li>Inspect the live Optical Spectrum Analyzer below, near, and above <em>I<sub>th</sub></em>.</li>
+            <li>Capture at least 2 spectral snapshots to compare FWHM and SMSR, then click <strong>Proceed to Step 5</strong>.</li>
+          </ol>
+          <h3>Step 5: Temperature Dependence Study</h3>
+          <ol>
+            <li>Vary the TEC Case Temperature (15&deg;C–45&deg;C) and plot at least 2 thermal L-I curves to observe threshold shift and wavelength red-shift.</li>
+            <li>Click <strong>Proceed to Step 6</strong> to view the full results dashboard.</li>
+          </ol>
+          <h3>Step 6: Final Results, Calculations &amp; Export</h3>
+          <ol>
+            <li>Review all extracted parameters (<em>I<sub>th</sub></em>, <em>&eta;<sub>d</sub></em>, <em>&eta;<sub>ext</sub></em>, <em>&lambda;<sub>p</sub></em>, FWHM, <em>T<sub>0</sub></em>) and export your CSV or printable Lab Report.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ==================== 5. GUIDED WIZARD SIMULATION ==================== -->
+      <section class="vl-section active" id="sec-simulation">
+        <!-- 6-Step Clickable Progress Stepper -->
+        <div class="sim-stepper" role="tablist" aria-label="Experiment Steps">
+          <button class="step-pill current" id="stepPill1" data-step="1"><span class="step-num">1</span><span>Bench Wiring</span></button>
+          <button class="step-pill locked-step" id="stepPill2" data-step="2"><span class="step-num">2</span><span>Safety &amp; Power</span></button>
+          <button class="step-pill locked-step" id="stepPill3" data-step="3"><span class="step-num">3</span><span>L-I Sweep</span></button>
+          <button class="step-pill locked-step" id="stepPill4" data-step="4"><span class="step-num">4</span><span>OSA Spectrum</span></button>
+          <button class="step-pill locked-step" id="stepPill5" data-step="5"><span class="step-num">5</span><span>Thermal Shift</span></button>
+          <button class="step-pill locked-step" id="stepPill6" data-step="6"><span class="step-num">6</span><span>Results &amp; Export</span></button>
+        </div>
+
+        <!-- Live Guided Hint Box (Updates automatically with exact next click!) -->
+        <div class="guided-hint-box" id="guidedHintBox">
+          <div>
+            <div class="hint-main-text">
+              <span class="hint-badge" id="hintBadge">STEP 1 HINT</span>
+              <span id="hintMainText">Hover over any device to see its name. Click LD (+) on the Controller, then click Anode (+) on the Laser Mount.</span>
+            </div>
+            <div class="hint-sub-text" id="hintSubText">Complete all 5 connections and click Verify Connections to unlock Step 2.</div>
+          </div>
+          <div class="btn-row" id="hintQuickActions" style="margin-top:0;"></div>
+        </div>
+
+        <!-- ==================== SHARED WORKBENCH CARD (Visible in Steps 1, 2, 3) ==================== -->
+        <div class="sim-stage-grid" id="workbenchGrid">
+          <!-- Interactive SVG Optical Workbench -->
+          <div class="sim-card" id="workbenchCard">
+            <div class="sim-card-header">
+              <span class="sim-card-title">Interactive Optical Bench (Hover any device or terminal for info)</span>
+              <span class="badge badge-warn" id="wireStatusBadge">0/5 WIRES</span>
+            </div>
+            <div class="sim-card-body">
+              <div class="workbench-wrap">
+                <svg id="workbenchSvg" viewBox="0 0 860 325" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <filter id="laserGlow" x="-40%" y="-40%" width="180%" height="180%">
+                      <feGaussianBlur stdDeviation="3.2" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                    <pattern id="benchHoles" width="24" height="24" patternUnits="userSpaceOnUse">
+                      <circle cx="12" cy="12" r="1.4" fill="#334155" />
+                    </pattern>
+                  </defs>
+
+                  <rect x="6" y="6" width="848" height="313" rx="10" fill="url(#benchHoles)" stroke="#334155" stroke-width="1.5" />
+
+                  <!-- DEVICE 1: Controller -->
+                  <g class="wb-device" data-title="LD Current &amp; TEC Controller" data-desc="Precision constant-current source (0–100 mA) and Peltier TEC temperature controller. Protects the laser diode from current spikes and thermal drift.">
+                    <rect x="22" y="42" width="198" height="225" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2" />
+                    <rect x="22" y="42" width="198" height="28" rx="8" fill="#0f172a" />
+                    <text x="121" y="61" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700">LD CURRENT &amp; TEC CONTROLLER</text>
+
+                    <rect x="34" y="80" width="144" height="34" rx="4" fill="#020617" stroke="#334155" />
+                    <text x="42" y="93" fill="#64748b" font-size="9">DRIVE CURRENT</text>
+                    <text id="wbCtrlCurrText" x="170" y="106" text-anchor="end" fill="#38bdf8" font-family="Consolas,monospace" font-size="14" font-weight="700">--- mA</text>
+
+                    <rect x="34" y="122" width="144" height="34" rx="4" fill="#020617" stroke="#334155" />
+                    <text x="42" y="135" fill="#64748b" font-size="9">TEC TEMP</text>
+                    <text id="wbCtrlTempText" x="170" y="148" text-anchor="end" fill="#4ade80" font-family="Consolas,monospace" font-size="13.5" font-weight="700">TEC OFF</text>
+
+                    <circle id="wbLedPwr" cx="46" cy="182" r="5.5" fill="#334155" stroke="#94a3b8" stroke-width="1" />
+                    <text x="58" y="186" fill="#cbd5e1" font-size="10">PWR</text>
+                    <circle id="wbLedKey" cx="105" cy="182" r="5.5" fill="#334155" stroke="#94a3b8" stroke-width="1" />
+                    <text x="117" y="186" fill="#cbd5e1" font-size="10">KEY</text>
+                    <circle id="wbLedTec" cx="46" cy="206" r="5.5" fill="#334155" stroke="#94a3b8" stroke-width="1" />
+                    <text x="58" y="210" fill="#cbd5e1" font-size="10">TEC</text>
+                    <circle id="wbLedLaser" cx="105" cy="206" r="5.5" fill="#334155" stroke="#94a3b8" stroke-width="1" />
+                    <text x="117" y="210" fill="#cbd5e1" font-size="10">LASER</text>
+                    <text x="34" y="248" fill="#94a3b8" font-size="9.5">Hover for details • Constant-Current Driver</text>
+                  </g>
+
+                  <!-- DEVICE 2: Laser Diode Mount -->
+                  <g class="wb-device" data-title="Laser Diode Mount (FP Cavity + TEC)" data-desc="Thermally stabilized semiconductor Fabry-Pérot laser diode package with integrated thermistor, Peltier cooler, and fiber-coupled optical output.">
+                    <rect x="350" y="76" width="155" height="168" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2" />
+                    <rect x="350" y="76" width="155" height="26" rx="8" fill="#0f172a" />
+                    <text x="427" y="93" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">LASER DIODE MOUNT</text>
+                    <rect x="372" y="114" width="110" height="84" rx="5" fill="#0f172a" stroke="#475569" />
+                    <line x1="382" y1="126" x2="472" y2="126" stroke="#334155" stroke-width="2" />
+                    <line x1="382" y1="186" x2="472" y2="186" stroke="#334155" stroke-width="2" />
+                    <circle cx="427" cy="156" r="20" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+                    <circle id="wbCavityGlow" cx="427" cy="156" r="5" fill="#1e293b" opacity="0.4" filter="url(#laserGlow)" />
+                    <text x="427" y="218" text-anchor="middle" fill="#94a3b8" font-size="9.5">FP Cavity + TEC Heatsink</text>
+                  </g>
+
+                  <!-- DEVICE 3: Optical Power Meter -->
+                  <g class="wb-device" data-title="Optical Power Meter (OPM) &amp; 50:50 Coupler" data-desc="Calibrated photodiode detector that measures total optical output power P_opt (in mW) and splits a tap signal to the Optical Spectrum Analyzer.">
+                    <rect x="615" y="42" width="222" height="145" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2" />
+                    <rect x="615" y="42" width="222" height="26" rx="8" fill="#0f172a" />
+                    <text x="726" y="59" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">OPTICAL POWER METER (OPM)</text>
+                    <rect x="638" y="80" width="182" height="44" rx="5" fill="#020617" stroke="#334155" />
+                    <text x="646" y="94" fill="#64748b" font-size="9">PHOTODIODE POWER</text>
+                    <text id="wbOpmText" x="812" y="114" text-anchor="end" fill="#4ade80" font-family="Consolas,monospace" font-size="17" font-weight="700">0.00 mW</text>
+                    <text x="638" y="148" fill="#94a3b8" font-size="9.5">Integrated 50:50 Optical Coupler Tap</text>
+                    <text x="638" y="175" fill="#fbbf24" font-size="9.5">← Tap Out to OSA</text>
+                  </g>
+
+                  <!-- DEVICE 4: Optical Spectrum Analyzer -->
+                  <g class="wb-device" data-title="Optical Spectrum Analyzer (OSA)" data-desc="High-resolution grating spectrometer measuring optical power vs. wavelength (nm), revealing longitudinal modes, peak wavelength λp, FWHM, and SMSR.">
+                    <rect x="615" y="205" width="222" height="96" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2" />
+                    <rect x="615" y="205" width="222" height="25" rx="8" fill="#0f172a" />
+                    <text x="726" y="221" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">OPTICAL SPECTRUM ANALYZER</text>
+                    <rect x="638" y="238" width="182" height="44" rx="5" fill="#020617" stroke="#334155" />
+                    <text x="646" y="252" fill="#64748b" font-size="9">PEAK WAVELENGTH (λp)</text>
+                    <text id="wbOsaText" x="812" y="272" text-anchor="end" fill="#38bdf8" font-family="Consolas,monospace" font-size="16" font-weight="700">STANDBY</text>
+                  </g>
+
+                  <!-- Dynamic Cables Layer -->
+                  <g id="wbWireLayer"></g>
+
+                  <!-- Clickable Terminals with Hover Info -->
+                  <g class="wb-terminal" id="term_ctrl_ld_pos" data-title="Terminal: LD (+) Positive Output" data-desc="Red current source output. Connect this to Anode (+) on the Laser Diode Mount.">
+                    <circle class="term-ring" cx="215" cy="118" r="8" fill="#ef4444" stroke="#fecaca" stroke-width="2" />
+                    <text x="200" y="121" text-anchor="end" fill="#fca5a5" font-size="10" font-weight="700">LD(+)</text>
+                  </g>
+                  <g class="wb-terminal" id="term_ctrl_ld_neg" data-title="Terminal: LD (−) Negative Return" data-desc="Black current return terminal. Connect this to Cathode (−) on the Laser Diode Mount.">
+                    <circle class="term-ring" cx="215" cy="158" r="8" fill="#111827" stroke="#cbd5e1" stroke-width="2" />
+                    <text x="200" y="161" text-anchor="end" fill="#cbd5e1" font-size="10" font-weight="700">LD(−)</text>
+                  </g>
+                  <g class="wb-terminal" id="term_ctrl_tec" data-title="Terminal: TEC Control Port" data-desc="Peltier cooler &amp; thermistor feedback cable. Connect to TEC In on the Laser Diode Mount.">
+                    <circle class="term-ring" cx="215" cy="205" r="8" fill="#38bdf8" stroke="#bae6fd" stroke-width="2" />
+                    <text x="200" y="208" text-anchor="end" fill="#7dd3fc" font-size="10" font-weight="700">TEC</text>
+                  </g>
+                  <g class="wb-terminal" id="term_mnt_anode" data-title="Terminal: Laser Anode (+)" data-desc="Positive p-side contact of the laser diode. Connect to LD (+) on the Controller.">
+                    <circle class="term-ring" cx="350" cy="118" r="8" fill="#ef4444" stroke="#fecaca" stroke-width="2" />
+                    <text x="364" y="121" fill="#fca5a5" font-size="10" font-weight="700">Anode(+)</text>
+                  </g>
+                  <g class="wb-terminal" id="term_mnt_cathode" data-title="Terminal: Laser Cathode (−)" data-desc="Negative n-side contact of the laser diode. Connect to LD (−) on the Controller.">
+                    <circle class="term-ring" cx="350" cy="158" r="8" fill="#111827" stroke="#cbd5e1" stroke-width="2" />
+                    <text x="364" y="161" fill="#cbd5e1" font-size="10" font-weight="700">Cathode(−)</text>
+                  </g>
+                  <g class="wb-terminal" id="term_mnt_tec" data-title="Terminal: Mount TEC Input" data-desc="Thermoelectric cooler input on the laser heatsink. Connect to TEC on the Controller.">
+                    <circle class="term-ring" cx="350" cy="205" r="8" fill="#38bdf8" stroke="#bae6fd" stroke-width="2" />
+                    <text x="364" y="208" fill="#7dd3fc" font-size="10" font-weight="700">TEC In</text>
+                  </g>
+                  <g class="wb-terminal" id="term_mnt_opt" data-title="Port: Laser Optical Fiber Output" data-desc="Single-mode FC/PC optical fiber output. Connect to OPM In on the Optical Power Meter.">
+                    <circle class="term-ring" cx="505" cy="160" r="8" fill="#facc15" stroke="#fef08a" stroke-width="2" />
+                    <text x="492" y="163" text-anchor="end" fill="#fde047" font-size="10" font-weight="700">Opt Out</text>
+                  </g>
+                  <g class="wb-terminal" id="term_opm_in" data-title="Port: Optical Power Meter Input" data-desc="Receives laser light from Opt Out on the Laser Mount via fiber optic patch cord.">
+                    <circle class="term-ring" cx="615" cy="108" r="8" fill="#facc15" stroke="#fef08a" stroke-width="2" />
+                    <text x="628" y="111" fill="#fde047" font-size="10" font-weight="700">OPM In</text>
+                  </g>
+                  <g class="wb-terminal" id="term_opm_tap" data-title="Port: 50:50 Optical Coupler Tap" data-desc="Secondary fiber tap output. Connect this to OSA In on the Optical Spectrum Analyzer.">
+                    <circle class="term-ring" cx="615" cy="172" r="8" fill="#f59e0b" stroke="#fde68a" stroke-width="2" />
+                  </g>
+                  <g class="wb-terminal" id="term_osa_in" data-title="Port: OSA Optical Input" data-desc="Optical input to the Spectrum Analyzer. Connect from Tap Out on the Power Meter.">
+                    <circle class="term-ring" cx="615" cy="245" r="8" fill="#f59e0b" stroke="#fde68a" stroke-width="2" />
+                    <text x="628" y="248" fill="#fcd34d" font-size="10" font-weight="700">OSA In</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Live Meter Readout Strip -->
+              <div class="meter-grid">
+                <div class="lcd-box"><div class="lcd-label">Drive Current (I)</div><div class="lcd-val" id="lcdCurrent">0.0 mA</div></div>
+                <div class="lcd-box"><div class="lcd-label">Forward Voltage (Vf)</div><div class="lcd-val amber" id="lcdVoltage">0.00 V</div></div>
+                <div class="lcd-box"><div class="lcd-label">Optical Power (P)</div><div class="lcd-val green" id="lcdPower">0.00 mW</div></div>
+                <div class="lcd-box"><div class="lcd-label">Peak λp (OSA)</div><div class="lcd-val" id="lcdWavelength">--- nm</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Panel: Dynamically switches content for Step 1, Step 2, or Step 3 -->
+          <div class="sim-card" id="rightStageCard">
+            <div class="sim-card-header">
+              <span class="sim-card-title" id="rightCardTitle">Step 1 — Wiring Checklist</span>
+              <span class="badge badge-off" id="regimeBadge">LASER OFF</span>
+            </div>
+            <div class="sim-card-body">
+              <!-- STEP 1 PANEL: Wiring Checklist -->
+              <div id="panelStep1">
+                <p style="font-size:13px;color:#475569;margin-bottom:10px;">
+                  Click any glowing terminal on the left bench, then click its matching partner terminal to connect the cable:
+                </p>
+                <ul class="wire-checklist" id="wireChecklist"></ul>
+                <div class="btn-row">
+                  <button class="btn btn-success" id="btnVerifyWiring">✓ Verify Connections</button>
+                  <button class="btn btn-primary" id="btnAutoConnect">⚡ Auto-Connect</button>
+                  <button class="btn btn-danger-outline" id="btnResetWiring">↺ Reset Wires</button>
+                </div>
+              </div>
+
+              <!-- STEP 2 PANEL: Safety Interlock & Power-On -->
+              <div id="panelStep2" class="stage-hidden">
+                <div class="control-section" style="margin-bottom:0;">
+                  <div class="control-section-title"><span>Safety &amp; Power Sequence</span></div>
+                  <div class="switch-row" id="rowInterlock">
+                    <span>1. Laser Safety Interlock Key</span>
+                    <button class="toggle-btn" id="btnInterlock">KEY: OFF</button>
+                  </div>
+                  <div class="switch-row" id="rowMainPower">
+                    <span>2. Controller Main Power</span>
+                    <button class="toggle-btn" id="btnMainPower">POWER: OFF</button>
+                  </div>
+                  <div class="switch-row" id="rowTec">
+                    <span>3. TEC Stabilization (25&deg;C)</span>
+                    <button class="toggle-btn" id="btnTec">TEC: OFF</button>
+                  </div>
+                  <div style="margin-top:12px;">
+                    <label for="diodeSelect" style="font-size:13px;font-weight:600;color:#334155;display:block;margin-bottom:5px;">4. Select Laser Diode Under Test:</label>
+                    <select class="select-input" id="diodeSelect">
+                      <option value="ld650">650 nm AlGaInP Visible Red FP Laser (Ith ≈ 25 mA)</option>
+                      <option value="ld1310">1310 nm InGaAsP Telecom FP Laser (Ith ≈ 18 mA)</option>
+                      <option value="ld1550">1550 nm InGaAsP Telecom FP Laser (Ith ≈ 22 mA)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 3 PANEL: L-I Sweep Drive Controls -->
+              <div id="panelStep3" class="stage-hidden">
+                <div class="control-section" style="margin-bottom:0;">
+                  <div class="control-section-title"><span>Laser Drive &amp; L-I Data Capture</span></div>
+                  <div class="switch-row" id="rowLaserEnable">
+                    <span><strong>Laser Output Enable</strong></span>
+                    <button class="toggle-btn" id="btnLaserEnable">LASER: OFF</button>
+                  </div>
+                  <div class="slider-group" style="margin-top:10px;">
+                    <div class="slider-header">
+                      <span>Injection Current (I)</span>
+                      <span class="slider-val" id="currentValLabel">0.0 mA</span>
+                    </div>
+                    <div class="slider-row">
+                      <button class="nudge-btn" id="btnCurrMinus" title="-2 mA">−</button>
+                      <input type="range" id="currentSlider" min="0" max="100" step="0.5" value="0" />
+                      <button class="nudge-btn" id="btnCurrPlus" title="+2 mA">+</button>
+                    </div>
+                  </div>
+                  <div class="btn-row">
+                    <button class="btn btn-primary" id="btnRecord">+ Record Reading</button>
+                    <button class="btn btn-orange" id="btnAutoSweep">⚡ Auto-Sweep L-I</button>
+                    <button class="btn btn-outline" id="btnClearObs">Clear</button>
+                  </div>
+                  <p style="font-size:12.5px;color:#64748b;margin-top:10px;">
+                    Tip: Record at least <strong>5 readings</strong> spanning below and above threshold (e.g., 10, 20, 30, 50, 70 mA) to compute <em>I<sub>th</sub></em> and slope efficiency.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 3 LOWER: L-I Plot + Observation Table ==================== -->
+        <div class="sim-stage-grid equal stage-hidden" id="stage3Lower">
+          <div class="sim-card" id="liPlotCard">
+            <div class="sim-card-header">
+              <span class="sim-card-title">Light-Current (L-I) Characteristic Plot</span>
+              <span style="font-size:12px;color:#64748b;">Orange dashed line = I<sub>th</sub> tangent fit</span>
+            </div>
+            <div class="sim-card-body">
+              <div class="canvas-wrap"><canvas id="liCanvas"></canvas></div>
+            </div>
+          </div>
+
+          <div class="sim-card" id="obsTableCard">
+            <div class="sim-card-header">
+              <span class="sim-card-title">Observation Table (<span id="obsCountBadge">0</span> readings)</span>
+              <button class="btn btn-primary" id="btnExportCsvStep3" style="padding:4px 10px;font-size:12px;">⬇ Export CSV</button>
+            </div>
+            <div class="sim-card-body">
+              <div class="obs-table-wrap">
+                <table class="vl-table">
+                  <thead>
+                    <tr><th>#</th><th>I (mA)</th><th>V<sub>f</sub> (V)</th><th>P<sub>opt</sub> (mW)</th><th>&lambda;<sub>p</sub> (nm)</th><th>FWHM (nm)</th><th>Regime</th></tr>
+                  </thead>
+                  <tbody id="obsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 4 STAGE: OSA Spectral Profiling ==================== -->
+        <div class="sim-stage-grid stage-hidden" id="stage4Container">
+          <div class="sim-card">
+            <div class="sim-card-header">
+              <span class="sim-card-title">Live Optical Spectrum Analyzer (OSA) Display</span>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <select id="osaScaleSelect" style="padding:3px 7px;border-radius:4px;border:1px solid #cbd5e1;font-size:12px;">
+                  <option value="dbm">Log Scale (dBm)</option>
+                  <option value="linear">Normalized Linear</option>
+                </select>
+                <button class="btn btn-outline" id="btnClearSpec" style="padding:3px 9px;font-size:12px;">Clear Snapshots</button>
+              </div>
+            </div>
+            <div class="sim-card-body">
+              <div class="canvas-wrap"><canvas id="osaCanvas"></canvas></div>
+            </div>
+          </div>
+
+          <div class="sim-card">
+            <div class="sim-card-header">
+              <span class="sim-card-title">Step 4 — Spectral Regime Controls</span>
+              <span class="badge badge-ok" id="snapCountBadge">0/2 CAPTURED</span>
+            </div>
+            <div class="sim-card-body">
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span>Adjust Current to Inspect Spectrum</span>
+                  <span class="slider-val" id="osaCurrValLabel">0.0 mA</span>
+                </div>
+                <div class="slider-row">
+                  <input type="range" id="osaCurrentSlider" min="0" max="100" step="0.5" value="0" />
+                </div>
+              </div>
+              <p style="font-size:13px;color:#475569;margin-bottom:8px;">Quick-Jump to Operating Regimes:</p>
+              <div class="btn-row" style="margin-bottom:12px;">
+                <button class="btn btn-outline" id="btnJumpBelow">1. Below I<sub>th</sub> (LED)</button>
+                <button class="btn btn-outline" id="btnJumpNear">2. Near I<sub>th</sub></button>
+                <button class="btn btn-outline" id="btnJumpAbove">3. Above I<sub>th</sub> (Lasing)</button>
+              </div>
+              <button class="btn btn-success" id="btnCaptureSpec" style="width:100%;padding:10px;">📷 Capture Spectral Snapshot</button>
+
+              <div class="results-grid" style="grid-template-columns:1fr 1fr;margin-top:14px;">
+                <div class="result-kpi">
+                  <div class="kpi-label">Peak Wavelength (&lambda;<sub>p</sub>)</div>
+                  <div class="kpi-val" id="osaLiveLambda">— nm</div>
+                </div>
+                <div class="result-kpi">
+                  <div class="kpi-label">Spectral Width (FWHM)</div>
+                  <div class="kpi-val" id="osaLiveFwhm">— nm</div>
+                </div>
+                <div class="result-kpi" style="grid-column:span 2;">
+                  <div class="kpi-label">Side-Mode Suppression Ratio (SMSR)</div>
+                  <div class="kpi-val" id="osaLiveSmsr">— dB</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 5 STAGE: Temperature Dependence ==================== -->
+        <div class="sim-stage-grid stage-hidden" id="stage5Container">
+          <div class="sim-card">
+            <div class="sim-card-header">
+              <span class="sim-card-title">Multi-Temperature L-I Characteristic Comparison</span>
+              <span class="badge badge-warn" id="thermalCountBadge">0/2 TEMPERATURES</span>
+            </div>
+            <div class="sim-card-body">
+              <div class="canvas-wrap"><canvas id="liThermalCanvas"></canvas></div>
+            </div>
+          </div>
+
+          <div class="sim-card">
+            <div class="sim-card-header">
+              <span class="sim-card-title">Step 5 — TEC Case Temperature Control</span>
+            </div>
+            <div class="sim-card-body">
+              <div class="slider-group">
+                <div class="slider-header">
+                  <span>TEC Mount Temperature (T)</span>
+                  <span class="slider-val" id="tempValLabel">25 °C</span>
+                </div>
+                <div class="slider-row">
+                  <input type="range" id="tempSlider" min="15" max="45" step="5" value="25" />
+                </div>
+              </div>
+              <p style="font-size:13px;color:#475569;margin-bottom:10px;">
+                Choose at least <strong>2 different temperatures</strong> (for example, <strong>25&deg;C</strong> and <strong>45&deg;C</strong>) and click <strong>Add Thermal L-I Curve</strong> to compare threshold shift and calculate <em>T<sub>0</sub></em>.
+              </p>
+              <div class="btn-row">
+                <button class="btn btn-primary" id="btnAddThermal">+ Add Thermal L-I Curve</button>
+                <button class="btn btn-outline" id="btnClearThermal">Clear Curves</button>
+              </div>
+              <div class="results-grid" style="grid-template-columns:1fr;margin-top:14px;">
+                <div class="result-kpi">
+                  <div class="kpi-label">Current Temperature Threshold I<sub>th</sub>(T)</div>
+                  <div class="kpi-val" id="thermalLiveIth">— mA</div>
+                  <div class="kpi-sub">Increases exponentially as T rises</div>
+                </div>
+                <div class="result-kpi">
+                  <div class="kpi-label">Estimated Characteristic Temp (T<sub>0</sub>)</div>
+                  <div class="kpi-val" id="thermalLiveT0">Plot ≥2 Temps</div>
+                  <div class="kpi-sub">T<sub>0</sub> = (T<sub>2</sub> &minus; T<sub>1</sub>) / ln[I<sub>th</sub>(T<sub>2</sub>)/I<sub>th</sub>(T<sub>1</sub>)]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== STEP 6 STAGE: Final Results & Lab Report ==================== -->
+        <div class="stage-hidden" id="stage6Container">
+          <div class="sim-card" style="margin-bottom:16px;">
+            <div class="sim-card-header">
+              <span class="sim-card-title">Step 6 — Extracted Device Characterization Results</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary" id="btnExportCsv">⬇ Export Observation CSV</button>
+                <button class="btn btn-orange" id="btnPrintReport">🖨 Print Lab Report</button>
+                <button class="btn btn-success" id="btnGoPosttest">Take Posttest Quiz →</button>
+              </div>
+            </div>
+            <div class="sim-card-body">
+              <div class="results-grid">
+                <div class="result-kpi"><div class="kpi-label">Threshold Current (I<sub>th</sub>)</div><div class="kpi-val" id="resIth">— mA</div><div class="kpi-sub">X-intercept of lasing slope</div></div>
+                <div class="result-kpi"><div class="kpi-label">Slope Efficiency (&eta;<sub>d</sub>)</div><div class="kpi-val" id="resSlope">— mW/mA</div><div class="kpi-sub">&Delta;P<sub>opt</sub> / &Delta;I above I<sub>th</sub></div></div>
+                <div class="result-kpi"><div class="kpi-label">Ext. Quantum Eff. (&eta;<sub>ext</sub>)</div><div class="kpi-val" id="resEtaExt">— %</div><div class="kpi-sub">(q&lambda;/hc) &middot; &eta;<sub>d</sub></div></div>
+                <div class="result-kpi"><div class="kpi-label">Peak Wavelength (&lambda;<sub>p</sub>)</div><div class="kpi-val" id="resLambda">— nm</div><div class="kpi-sub">Dominant lasing mode</div></div>
+                <div class="result-kpi"><div class="kpi-label">Spectral Width (FWHM)</div><div class="kpi-val" id="resFwhm">— nm</div><div class="kpi-sub">Narrowed above I<sub>th</sub></div></div>
+                <div class="result-kpi"><div class="kpi-label">Characteristic Temp (T<sub>0</sub>)</div><div class="kpi-val" id="resT0">— K</div><div class="kpi-sub">From thermal L-I shift</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-stage-grid equal">
+            <div class="sim-card">
+              <div class="sim-card-header"><span class="sim-card-title">Final L-I &amp; Thermal Characteristic Plot</span></div>
+              <div class="sim-card-body"><div class="canvas-wrap"><canvas id="liSummaryCanvas"></canvas></div></div>
+            </div>
+            <div class="sim-card">
+              <div class="sim-card-header"><span class="sim-card-title">Final Optical Spectrum (OSA) Comparison</span></div>
+              <div class="sim-card-body"><div class="canvas-wrap"><canvas id="osaSummaryCanvas"></canvas></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== BOTTOM WIZARD NAVIGATION FOOTER ==================== -->
+        <div class="wizard-footer" id="wizardFooter">
+          <button class="btn btn-outline" id="btnPrevStep">← Previous Step</button>
+          <span class="wizard-status-msg" id="wizardStatusMsg">Complete Step 1 (Connect &amp; verify all 5 wires) to unlock Step 2.</span>
+          <button class="btn-proceed" id="btnNextStep" disabled>Proceed to Step 2: Safety &amp; Power →</button>
+        </div>
+      </section>
+
+      <!-- ==================== 6. POSTTEST ==================== -->
+      <section class="vl-section" id="sec-posttest">
+        <div class="vl-doc">
+          <h2>Posttest — Experimental Understanding Assessment</h2>
+          <p>Test your mastery of Laser Diode L-I characteristics, spectral profiles, and temperature dependence after completing the simulation.</p>
+          <div id="posttestContainer"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. REFERENCES (WITH CLICKABLE HYPERLINKS) ==================== -->
+      <section class="vl-section" id="sec-references">
+        <div class="vl-doc">
+          <h2>Online References &amp; Verified Technical Sources</h2>
+          <p>Click any hyperlink below to visit the original reference website and verify the laser diode characterization principles and data:</p>
+          <ul class="ref-list">
+            <li class="ref-card">
+              <strong>Newport (MKS Instruments)</strong> <span class="ref-tag">Characterization Guide</span><br />
+              Laser Diode Characterization and Control (LIV, Optical Power &amp; Spectral Setup):<br />
+              <a href="https://www.newport.com/n/laser-diode-characterization" target="_blank" rel="noopener noreferrer">https://www.newport.com/n/laser-diode-characterization</a>
+            </li>
+            <li class="ref-card">
+              <strong>Newport (MKS Instruments)</strong> <span class="ref-tag">L-I &amp; Spectrum</span><br />
+              Fundamentals of Laser Diode Control (L-I Curve, Quantum Efficiency &amp; Wavelength Shift):<br />
+              <a href="https://www.newport.com/n/laser-diode-control" target="_blank" rel="noopener noreferrer">https://www.newport.com/n/laser-diode-control</a>
+            </li>
+            <li class="ref-card">
+              <strong>RP Photonics Encyclopedia</strong> <span class="ref-tag">L-I-V Testing</span><br />
+              Laser Diode Testing (Threshold Current, Slope Efficiency &amp; Optical Spectrum Analysis):<br />
+              <a href="https://www.rp-photonics.com/laser_diode_testing.html" target="_blank" rel="noopener noreferrer">https://www.rp-photonics.com/laser_diode_testing.html</a>
+            </li>
+            <li class="ref-card">
+              <strong>RP Photonics Encyclopedia</strong> <span class="ref-tag">Physics Reference</span><br />
+              Laser Threshold &amp; Slope Efficiency:<br />
+              <a href="https://www.rp-photonics.com/laser_threshold.html" target="_blank" rel="noopener noreferrer">https://www.rp-photonics.com/laser_threshold.html</a>
+              &nbsp;|&nbsp;
+              <a href="https://www.rp-photonics.com/slope_efficiency.html" target="_blank" rel="noopener noreferrer">https://www.rp-photonics.com/slope_efficiency.html</a>
+            </li>
+            <li class="ref-card">
+              <strong>Thorlabs Technical Publications</strong> <span class="ref-tag">Lab Safety &amp; Drivers</span><br />
+              Laser Diode Tutorial (Drivers, Mounts, TEC Control &amp; Handling Precautions):<br />
+              <a href="https://www.thorlabs.com/laser-diode-tutorial" target="_blank" rel="noopener noreferrer">https://www.thorlabs.com/laser-diode-tutorial</a>
+            </li>
+            <li class="ref-card">
+              <strong>MIT 6.161 Optics &amp; Photonics Laboratory</strong> <span class="ref-tag">University Lab PDF</span><br />
+              Semiconductor Diode Laser Characterization Lab Manual:<br />
+              <a href="https://web.mit.edu/6.161/www/LAB%207%20Lasers%20FT16.pdf" target="_blank" rel="noopener noreferrer">https://web.mit.edu/6.161/www/LAB%207%20Lasers%20FT16.pdf</a>
+            </li>
+          </ul>
+
+          <h2>Standard Textbooks</h2>
+          <ol>
+            <li><strong>Gerd Keiser</strong>, <em>Optical Fiber Communications</em>, 5th Edition, McGraw-Hill Education.</li>
+            <li><strong>John M. Senior</strong>, <em>Optical Fiber Communications: Principles and Practice</em>, 3rd Edition, Pearson Education.</li>
+            <li><strong>Govind P. Agrawal</strong>, <em>Fiber-Optic Communication Systems</em>, 4th Edition, John Wiley &amp; Sons.</li>
+            <li><strong>Larry A. Coldren, Scott W. Corzine, and Milan L. Mašanović</strong>, <em>Diode Lasers and Photonic Integrated Circuits</em>, 2nd Edition, Wiley.</li>
+            <li><strong>Bahaa E. A. Saleh and Malvin Carl Teich</strong>, <em>Fundamentals of Photonics</em>, 3rd Edition, Wiley.</li>
+          </ol>
+        </div>
+      </section>
+
+
+      <!-- ==================== 9. FEEDBACK ==================== -->
+      <section class="vl-section" id="sec-feedback">
+        <div class="vl-doc">
+          <h2>Student Feedback</h2>
+          <p>Share your experience with the <em>Characterization of Laser Diode Light-Current (L-I) and Spectral Profiles</em> Virtual Lab.</p>
+          <form id="feedbackForm" style="max-width:560px;margin-top:14px;">
+            <label style="display:block;font-weight:600;margin-bottom:4px;">Your Name</label>
+            <input type="text" required placeholder="Enter your name" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;margin-bottom:10px;" />
+            <label style="display:block;font-weight:600;margin-bottom:4px;">Email ID</label>
+            <input type="email" required placeholder="Enter your email" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;margin-bottom:10px;" />
+            <label style="display:block;font-weight:600;margin-bottom:4px;">Comments / Suggestions</label>
+            <textarea rows="4" required placeholder="How user-friendly was the step-by-step simulation?" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;margin-bottom:12px;"></textarea>
+            <button type="submit" class="btn btn-primary">Submit Feedback</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Hover Tooltip for Workbench Devices & Terminals -->
+  <div id="wbTooltip" class="wb-tooltip" role="tooltip">
+    <div class="wb-tooltip-title" id="wbTooltipTitle"></div>
+    <div id="wbTooltipDesc"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="vlToast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modals -->
+  <div class="modal-backdrop" id="modalRate">
+    <div class="modal-box">
+      <h3>Rate This Virtual Lab Experiment</h3>
+      <p style="font-size:13.5px;color:#475569;margin-bottom:10px;">How helpful was this step-by-step Laser Diode simulation?</p>
+      <textarea rows="3" placeholder="Optional review comment..."></textarea>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button class="btn btn-outline modal-close">Cancel</button>
+        <button class="btn btn-primary" id="btnSubmitRate">Submit Rating</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBug">
+    <div class="modal-box">
+      <h3>Report a Bug</h3>
+      <input type="text" placeholder="Short summary of the issue" />
+      <textarea rows="3" placeholder="Describe what happened and which step you were on..."></textarea>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button class="btn btn-outline modal-close">Cancel</button>
+        <button class="btn btn-orange" id="btnSubmitBug">Submit Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Separate JS Folder -->
+  <script src="./js/physics.js"></script>
+  <script src="./js/charts.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
